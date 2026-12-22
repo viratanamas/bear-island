@@ -106,6 +106,8 @@ dialog{border:0;border-radius:24px;padding:22px;width:min(440px,92vw);max-height
 dialog::backdrop{background:#0009}
 dialog h2{font-size:26px;margin-bottom:12px}
 dialog label{display:block;margin:12px 0;font-size:17px}
+#sg{border:2px solid #e3d6bd;border-radius:14px;padding:6px 12px;margin:12px 0}#sg legend{font-weight:800;padding:0 6px}#sg .hint{font-size:14px;opacity:.75}#sgl{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#sgl label{margin:6px 0;font-size:16px}
+.card{position:relative}.card .new{position:absolute;top:8px;right:8px;background:#e0457b;color:#fff;font-weight:900;font-size:14px;padding:3px 9px;border-radius:10px;transform:rotate(6deg)}
 dialog select,dialog input:not([type=checkbox]){font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid #cdb888;background:#fff;color:var(--ink);margin-top:4px}
 dialog input[type=checkbox]{width:24px;height:24px;vertical-align:-6px;margin-right:8px}
 dialog [hidden]{display:none}dialog .row{margin-top:16px}dialog .btn.plain{background:#fff}
@@ -221,6 +223,7 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
 <label>Play time each day, for each person<select id="sm"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
 <label><input type="checkbox" id="sw">Weekends only</label>
 <label><input type="checkbox" id="sj">Open the surprise game, Bear Jump</label>
+<fieldset id="sg"><legend>Games on the home screen</legend><p class="hint">Hide a few, then bring one back every week or two. It will show a New! badge.</p><div id="sgl"></div></fieldset>
 <label id="lp" hidden><input type="checkbox" id="sp2">Keep the children in this app</label>
 <label>Hayden's maths<select id="l0"></select></label><label>Owen's maths<select id="l1"></select></label>
 <div class="row"><button class="btn" id="sok">Save</button><button class="btn plain" id="sr0">Give Hayden a fresh turn today</button><button class="btn plain" id="sr1">Give Owen a fresh turn today</button><button class="btn plain" id="srace">Restart the star race</button><button class="btn plain" id="sback">Back up or restore points</button><button class="btn plain" id="sexit" hidden>Close the app</button></div></dialog>
@@ -233,7 +236,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j]
 /* ---------- saved state ---------- */
 const NAMES=['Hayden','Owen','Papa','Mama']; /* the first two race for the cup */
 const LV=['Numbers 1 to 10','Add and take away to 10','Add and take away to 20','Bigger sums and times tables'];
-let S={who:0,stars:[0,0,0,0],lv:[2,0,3,3],mins:20,wk:false,used:[0,0,0,0],day:'',snd:true,mus:true,week:'',race:[0,0,0,0],rounds:[0,0,0,0],cups:[0,0],prev:'',look:[],spent:[0,0,0,0],own:[[],[],[],[]],jump:false,pin:true,rd:[0,0,0,0],bee:[null,null,null,null],ant:[null,null,null,null]};
+let S={who:0,stars:[0,0,0,0],lv:[2,0,3,3],mins:20,wk:false,used:[0,0,0,0],day:'',snd:true,mus:true,week:'',race:[0,0,0,0],rounds:[0,0,0,0],cups:[0,0],prev:'',look:[],spent:[0,0,0,0],own:[[],[],[],[]],jump:false,pin:true,rd:[0,0,0,0],bee:[null,null,null,null],ant:[null,null,null,null],off:[],fresh:[]};
 const APP=window.BearApp||null; /* present only inside the Android app: saving, voice, copying and staying in the app */
 try{Object.assign(S,JSON.parse((APP?APP.load():localStorage.getItem('bearisland'))||'{}'))}catch(e){}
 const LOOK=[{pet:'bear',fur:'sun',scarf:'red',hat:'crown'},{pet:'bear',fur:'blue',scarf:'sun',hat:'cap'},{pet:'bear',fur:'brown',scarf:'green',hat:'glasses'},{pet:'bear',fur:'purple',scarf:'sun',hat:'bow'}];
@@ -319,7 +322,8 @@ function question(l){let a,b,t,s,ans,cap=10;
 let okd=-1; /* which grown-up has answered the question */
 let G=null,last=0,cur='',cv=$('cv'),cx=cv.getContext('2d'),W,H,acc=0;
 const show=i=>document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===i));
-function home(){G=null;show('home');today();
+function cardsShow(){if(!Array.isArray(S.off))S.off=[];if(!Array.isArray(S.fresh))S.fresh=[];document.querySelectorAll('.games .card').forEach(c=>{const g=c.dataset.g,off=S.off.includes(g);c.style.display=off?'none':'';let n=c.querySelector('.new');if(S.fresh.includes(g)&&!off){if(!n){n=document.createElement('b');n.className='new';n.textContent='New!';c.append(n)}}else if(n)n.remove()})}
+function home(){G=null;show('home');today();cardsShow();
   $('i2').innerHTML='<g transform="translate(33 24) scale(.44)">'+bear(me()).replace(/<\/?svg[^>]*>/g,'')+'</g>';
   $('i4').innerHTML='<g transform="translate(78 8) scale(.36)">'+bear(me()).replace(/<\/?svg[^>]*>/g,'')+'</g>';$('i5').innerHTML='<g transform="translate(36 12) scale(.4)">'+bear(me()).replace(/<\/?svg[^>]*>/g,'')+'</g>';$('i6').innerHTML='<g transform="translate(0 14) scale(.3)">'+bear(S.look[0]).replace(/<\/?svg[^>]*>/g,'')+'</g>';$('i7').innerHTML='<g transform="translate(84 14) scale(.3)">'+bear(S.look[1]).replace(/<\/?svg[^>]*>/g,'')+'</g>';$('i8').innerHTML='<g transform="translate(30 20) scale(.36)">'+bear(me()).replace(/<\/?svg[^>]*>/g,'')+'</g>';$('cj').classList.toggle('soon',!S.jump);$('cjs').textContent=S.jump?'Jump to the right balloon':'Coming soon!';$('dress').textContent=`${NAMES[S.who]}'s star shop`;
   $('kids').innerHTML=NAMES.map((n,i)=>`<button class="kid ${S.who===i?'on':''}" aria-pressed="${S.who===i}" data-k="${i}">${bear(S.look[i])}<span>${n}<small>${wallet(i)} star${wallet(i)===1?'':'s'}</small>${i<2?`<small>${Math.ceil(Math.max(0,S.mins*60-S.used[i])/60)} min left</small>`:''}</span></button>`).join('');
@@ -328,7 +332,7 @@ function home(){G=null;show('home');today();
 $('kids').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.who=+b.dataset.k;okd=-1;save();tick();home()}};
 $('snd').onclick=()=>{if(S.snd&&S.mus)S.mus=false;else if(S.snd)S.snd=false;else S.snd=S.mus=true;if(!S.snd)hush();save();tick();home()};
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>start(c.dataset.g));
-function start(g){if(g==='tug'){tugOpen();return}if(g==='pparty'){ppOpen();return}if(g==='jump'&&!S.jump){tick();speak('Bear Jump is coming soon!');$('cjs').textContent='Keep earning stars!';return}if(S.who>1&&okd!==S.who){askGrown('Is it really '+NAMES[S.who]+'?','Play',()=>{okd=S.who;start(g)});return}const b=blocked();if(b){$('sbear').innerHTML=bear(me(),1);$('sp').textContent=b==='wk'?'Bear Island opens on Saturday and Sunday. See you then!':`${NAMES[S.who]}, you used all your play time today. Come back another day!`;show('sleep');return}
+function start(g){if(Array.isArray(S.fresh)&&S.fresh.includes(g)){S.fresh=S.fresh.filter(x=>x!==g);save();cardsShow()}if(g==='tug'){tugOpen();return}if(g==='pparty'){ppOpen();return}if(g==='jump'&&!S.jump){tick();speak('Bear Jump is coming soon!');$('cjs').textContent='Keep earning stars!';return}if(S.who>1&&okd!==S.who){askGrown('Is it really '+NAMES[S.who]+'?','Play',()=>{okd=S.who;start(g)});return}const b=blocked();if(b){$('sbear').innerHTML=bear(me(),1);$('sp').textContent=b==='wk'?'Bear Island opens on Saturday and Sunday. See you then!':`${NAMES[S.who]}, you used all your play time today. Come back another day!`;show('sleep');return}
   cur=g;show('play');size();G={g,l:S.lv[S.who],n:0,miss:0,got:0,total:g==='pizza'?4:5,parts:[],msg:null,t:0};$('beebar').style.display=g==='bee'?'flex':'none';$('hant').style.display=g==='bee'?'flex':'none';$('piano').style.display='none';$('wq').style.display='none';$('pips').style.display=g==='bee'?'none':'';hst();
   $('shop').classList.toggle('on',g==='pizza');cv.style.display=g==='pizza'?'none':'block';
   $('say').style.display='grid';$('pad').style.display=g==='jump'?'flex':'none';face();({slice:sliceInit,run:runInit,pizza:order,snake:snakeInit,jump:jumpInit,bee:beeInit,paint:paintInit})[g]();pips();last=performance.now()}
@@ -805,8 +809,8 @@ let gx,gthen;function askGrown(t,b0,then){gthen=then;$('gt').textContent=t;$('go
 $('grown').onclick=()=>askGrown('Grown-ups only','Open settings',settings);
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('gok').onclick=()=>{if(+$('ga').value!==gx){$('ge').textContent='That is not right. Try again.';return}$('gate').close();gthen()};
-function settings(){$('sm').value=S.mins;$('sw').checked=S.wk;$('sj').checked=S.jump;$('sp2').checked=S.pin;[0,1].forEach(i=>{$('l'+i).innerHTML=LV.map((n,j)=>`<option value="${j}">${n}</option>`).join('');$('l'+i).value=S.lv[i]});$('set').showModal()}
-$('sok').onclick=()=>{S.mins=+$('sm').value;S.wk=$('sw').checked;S.jump=$('sj').checked;if(APP){S.pin=$('sp2').checked;S.pin?APP.pin():APP.unpin()}S.lv[0]=+$('l0').value;S.lv[1]=+$('l1').value;save();$('set').close();home()};
+function settings(){$('sm').value=S.mins;$('sw').checked=S.wk;$('sj').checked=S.jump;$('sp2').checked=S.pin;if(!Array.isArray(S.off))S.off=[];$('sgl').innerHTML=[...document.querySelectorAll('.games .card')].filter(c=>c.dataset.g!=='jump').map(c=>`<label><input type="checkbox" data-sg="${c.dataset.g}" ${S.off.includes(c.dataset.g)?'':'checked'}>${c.querySelector('span').textContent}</label>`).join('');[0,1].forEach(i=>{$('l'+i).innerHTML=LV.map((n,j)=>`<option value="${j}">${n}</option>`).join('');$('l'+i).value=S.lv[i]});$('set').showModal()}
+$('sok').onclick=()=>{const was=S.off||[];S.off=[...document.querySelectorAll('[data-sg]')].filter(b=>!b.checked).map(b=>b.dataset.sg);if(!Array.isArray(S.fresh))S.fresh=[];was.filter(g=>!S.off.includes(g)).forEach(g=>{if(!S.fresh.includes(g))S.fresh.push(g)});S.fresh=S.fresh.filter(g=>!S.off.includes(g));S.mins=+$('sm').value;S.wk=$('sw').checked;S.jump=$('sj').checked;if(APP){S.pin=$('sp2').checked;S.pin?APP.pin():APP.unpin()}S.lv[0]=+$('l0').value;S.lv[1]=+$('l1').value;save();$('set').close();home()};
 for(const i of[0,1])$('sr'+i).onclick=()=>{S.used[i]=0;save();$('set').close();home()};
 $('srace').onclick=()=>{S.race=[0,0,0,0];S.rounds=[0,0,0,0];S.prev='';save();$('set').close();home()};
 if(APP){$('lp').hidden=$('sexit').hidden=false;$('sexit').onclick=()=>{save();APP.quit()};if(S.pin)APP.pin();
