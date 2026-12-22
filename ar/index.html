@@ -474,31 +474,30 @@ function emo(s,x,y,z){cx.font=`${z}px ${FONT},"Noto Color Emoji","Apple Color Em
 /* ---------- Busy Ants: ants march out of their hole, bite the food and carry the crumbs home.
    Crumbs buy stronger bites, more ants and faster legs. Tapping the food takes a bite too. A golden sugar cube asks a word question:
    the right answer gives a star and lots of crumbs ---------- */
-const FOODS=[['🍪','cookie'],['🍎','apple'],['🍌','banana'],['🍞','bread'],['🧀','cheese'],['🍩','doughnut'],['🥭','mango'],['🍉','watermelon'],['🍕','pizza'],['🎂','cake'],['🍔','burger'],['🍦','ice cream']];
-const foodHP=i=>Math.round(20*1.7**i);
+const FOODS=[['🍪','cookie','kue'],['🍎','apple','apel'],['🍌','banana','pisang'],['🍞','bread','roti'],['🧀','cheese','keju'],['🍩','doughnut','donat'],['🥭','mango','mangga'],['🍉','watermelon','semangka'],['🍕','pizza','pizza'],['🎂','cake','kue ulang tahun'],['🍔','burger','burger'],['🍦','ice cream','es krim']];
+const foodHP=i=>Math.round(30*1.8**i);
 const beeCost=(k,st)=>Math.round(k==='b'?8*1.35**(st.b-1):k==='sp'?12*1.55**st.sp:15*1.6**st.str);
 const beeNames={b:'More ants',sp:'Faster',str:'Stronger'};
 const beeMax={b:60,sp:12,str:20};
 const bite=st=>1+st.str;
 function beeRate(st){const legs=.6+.18*st.sp;return st.b*bite(st)*legs/3}
-function beeInit(){if(!Array.isArray(S.ant))S.ant=[null,null,null,null];const st={h:0,b:1,sp:0,str:0,fi:0,hp:foodHP(0),...(S.ant[S.who]||{})};G.st=st;G.bees=[];G.gold=null;G.goldIn=8;G.pops=[];G.wqOn=false;G.crumbs=[];
+function beeInit(){if(!Array.isArray(S.ant))S.ant=[null,null,null,null];const st={h:0,b:1,sp:0,str:0,fi:0,hp:foodHP(0),...(S.ant[S.who]||{})};G.st=st;G.bees=[];G.gold=null;G.goldIn=1e9;G.pops=[];G.wqOn=false;G.crumbs=[];
   const away=st.t?Math.min(3600,(Date.now()-st.t)/1000):0,earned=Math.floor(away*beeRate(st)*.25);
   for(let i=0;i<st.b;i++)G.bees.push(newAnt(i*.7));
-  beeAsk();beeBar();if(earned>0){st.h+=earned;say2(`Your ants found ${earned} crumbs while you were away!`,'#7a5233');speak('Your ants found crumbs while you were away!')}else speak('Tap the food to help your ants eat it!')}
+  beeAsk();beeBar();if(earned>0){st.h+=earned;say2(`Your ants found ${earned} crumbs while you were away!`,'#7a5233');speak('Your ants found crumbs while you were away!')}else speak('Watch your ants eat the food! Buy more ants to eat it faster.')}
 function newAnt(wait){return{s:0,x:0,y:0,a:R(0,628)/100,k:R(0,100)/100,wait:wait||0,tx:0,ty:0,load:0}}
 function beeSave(){if(!G||G.g!=='bee')return;S.ant[S.who]={...G.st,t:Date.now()};save()}
-function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);if($('qt').textContent!==t){$('qh').textContent=`Food ${G.st.fi+1}: the ${f[1]}. Tap it to help!`;$('qt').textContent=t}}
+function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);if($('qt').textContent!==t){$('qh').textContent=`Food ${G.st.fi+1}: the ${f[1]}`;$('qt').textContent=t}}
 function beeBar(){const st=G.st;$('beebar').querySelectorAll('button').forEach(b=>{const k=b.dataset.u,c=beeCost(k,st),max=st[k]>=beeMax[k],lv=k==='b'?st.b:st[k]+1;b.innerHTML=`<span>${beeNames[k]} (${lv})</span><b>${max?'All done!':c+' crumbs'}</b>`;b.disabled=max||st.h<c})}
 $('beebar').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!G||G.g!=='bee')return;e.preventDefault();const k=b.dataset.u,st=G.st,c=beeCost(k,st);if(st.h<c||st[k]>=beeMax[k])return;st.h-=c;st[k]++;
   if(k==='b')G.bees.push(newAnt(0));notes([523,659,784],.07,.13);beeBar();$('qt').textContent='';beeAsk();beeSave()});
 const hole=()=>({x:W*.16,y:H*.74,r:Math.max(40,Math.min(W,H)*.075)});
-const food=()=>{const s=Math.max(.45,Math.min(1,.45+.55*G.st.hp/foodHP(G.st.fi)));return{x:W*.62,y:104+(H-200)*.5,r:Math.min(W,H)*.2*s}};
+const food=()=>{const s=Math.max(.45,Math.min(1,.45+.55*G.st.hp/foodHP(G.st.fi))),big=Math.min(1.5,.8+.07*G.st.fi);return{x:W*.62,y:104+(H-200)*.5,r:Math.min(W,H)*.19*big*s}};
 function chomp(n,x,y,byTap){const st=G.st;n=Math.min(n,st.hp);st.hp-=n;if(byTap){st.h+=n;G.pops.push({x,y:y-20,t:.9,s:'+'+n})}
   for(let i=0;i<3;i++)G.crumbs.push({x,y,vx:R(-120,120),vy:R(-220,-60),t:.6});
-  if(st.hp<=0){const f=FOODS[st.fi%FOODS.length],fd=food(),bonus=Math.round(foodHP(st.fi)/2);st.h+=bonus;burst(fd.x,fd.y,'#f5ae34');burst(fd.x,fd.y,'#ffffff');win();say2(`Yum! They ate the ${f[1]}! +${bonus}`,'#7a5233');speak(`Yum! The ants ate the ${f[1]}!`);st.fi++;st.hp=foodHP(st.fi);beeSave()}
+  if(st.hp<=0){const f=FOODS[st.fi%FOODS.length],fd=food();burst(fd.x,fd.y,'#f5ae34');burst(fd.x,fd.y,'#ffffff');win();got(fd.x,fd.y);say2(`Yum! ${f[1]} = ${f[2]}`,'#7a5233');speak(`Yum! The ants ate the ${f[1]}!`);st.fi++;st.hp=foodHP(st.fi);beeSave()}
   $('qt').textContent='';beeAsk();beeBar()}
-function beeTap(x,y){if(G.wqOn)return;if(G.gold&&Math.hypot(x-G.gold.x,y-G.gold.y)<G.gold.r*1.8){goldAsk();return}
-  const f=food();if(Math.hypot(x-f.x,y-f.y)<f.r*1.15){chomp(bite(G.st),x,y,true);tone(R(0,1)?784:880);G.shake=.12}}
+function beeTap(){}
 function goldAsk(){const q=wordQ(WL());G.wq=q;G.wqOn=true;ask(q.h,q.t,q.s);
   $('wq').innerHTML=q.opt.map((o,k)=>`<button class="${q.pic?'pic':''}" data-o="${o}" style="background:${TC[k]}">${o}</button>`).join('');$('wq').style.display='flex'}
 $('wq').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!G||!G.wq||b.disabled)return;e.preventDefault();const q=G.wq,r=b.getBoundingClientRect();
@@ -546,7 +545,7 @@ function paintNear(a){let b=null,bd=1e9;for(let i=0;i<G.own.length;i++)if(G.own[
 /* nobody is ever left with no land: give them a small patch where they are */
 function paintRescue(){for(const a of G.al)if(!a.gone&&paintCount(a.id)===0){for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const X=a.x+p,Y=a.y+q;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny){G.own[Y*G.nx+X]=a.id;G.tr[Y*G.nx+X]=0}}a.trail=[];a.home=[a.x,a.y]}}
 function paintCatch(id){const a=G.al.find(b=>b.id===id);if(!a||a.gone)return;const{own,tr}=G;
-  for(let i=0;i<own.length;i++){if(tr[i]===id)tr[i]=0;if(own[i]===id)own[i]=1}a.trail=[];a.gone=true;a.back=5;G.fol.push(G.cols[id-1]);
+  for(let i=0;i<own.length;i++){if(tr[i]===id)tr[i]=0;if(own[i]===id)own[i]=1}a.trail=[];a.gone=true;a.back=5;G.fol.push({col:G.cols[id-1],kind:id%2});
   const p=proj(a.x+.5,a.y+.5,.5);burst(p.x,p.y,COL[G.cols[id-1]][0]);notes([523,659,784,1047,1319],.07,.14);say2('Got you! Follow me!','#2f7d5b');speak('Got you! Follow me!')}
 /* a caught painter comes back after a few seconds somewhere else, with a small patch of land */
 function paintBack(a){let x,y,t=0;do{x=R(3,G.nx-4);y=R(3,G.ny-4);t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<10||G.own[y*G.nx+x]===1));
@@ -589,9 +588,20 @@ function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me
   const ball=(gx,gy,col,size,eyes)=>{const h=hOf(Math.floor(gx),Math.floor(gy)),g=proj(gx,gy,h),p=proj(gx,gy,h+size*.9),r=p.s*size*.5,C=COL[col];
     ell(g.x,g.y,r*1.1,r*.35,'#0003');const gr=cx.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.1,p.x,p.y,r);gr.addColorStop(0,C[0]);gr.addColorStop(1,C[C.length-1]);circ(p.x,p.y,r,gr);
     if(eyes){circ(p.x-r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x+r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x-r*.3,p.y-r*.05,r*.11,'#33241a');circ(p.x+r*.34,p.y-r*.05,r*.11,'#33241a');ell(p.x,p.y+r*.35,r*.22,r*.12,'#33241a')}};
-  for(const a of G.al){if(a.gone||a===me)continue;const t=G.over?1:a.k,gx=a.px+(a.x-a.px)*t+.5,gy=a.py+(a.y-a.py)*t+.5;at(gx,gy,()=>ball(gx,gy,G.cols[a.id-1],1.1,true))}
+  /* the computer painters are doughnuts (odd numbers) and squares (even numbers), with faces */
+  const face2=(x,y,r)=>{circ(x-r*.32,y,r*.2,'#fff');circ(x+r*.32,y,r*.2,'#fff');circ(x-r*.3,y+r*.04,r*.1,'#33241a');circ(x+r*.34,y+r*.04,r*.1,'#33241a');cx.strokeStyle='#33241a';cx.lineWidth=Math.max(1.5,r*.07);cx.beginPath();cx.arc(x,y+r*.18,r*.18,.2,Math.PI-.2);cx.stroke()};
+  const buddy=(gx,gy,col,size,kind)=>{const h=hOf(Math.floor(gx),Math.floor(gy)),g=proj(gx,gy,h),p=proj(gx,gy,h+size*.75),r=p.s*size*.5,C=COL[col],hop=Math.abs(Math.sin(G.t*8+gx))*r*.15;
+    ell(g.x,g.y,r*1.05,r*.32,'#0003');const y=p.y-hop;
+    if(kind){cx.lineCap='butt';cx.strokeStyle='#d99a52';cx.lineWidth=r*.75;cx.beginPath();cx.arc(p.x,y,r*.62,0,7);cx.stroke();
+      cx.strokeStyle=C[0];cx.lineWidth=r*.6;cx.beginPath();cx.arc(p.x,y,r*.62,Math.PI*.9,Math.PI*2.1);cx.stroke();
+      const sp=['#fff','#ffcf3a','#3560c9','#e8497d'];for(let k=0;k<7;k++){const a=Math.PI*(1+k/6),q=r*.62;cx.fillStyle=sp[k%4];cx.save();cx.translate(p.x+Math.cos(a)*q,y+Math.sin(a)*q);cx.rotate(a+k);cx.fillRect(-r*.08,-r*.025,r*.16,r*.05);cx.restore()}
+      face2(p.x,y-r*.62,r*.75)}
+    else{const d=r*.35;cx.fillStyle=C[C.length-1];cx.beginPath();cx.moveTo(p.x+r,y-r);cx.lineTo(p.x+r+d,y-r-d);cx.lineTo(p.x+r+d,y+r-d);cx.lineTo(p.x+r,y+r);cx.fill();
+      cx.fillStyle=C[0];cx.beginPath();cx.moveTo(p.x-r,y-r);cx.lineTo(p.x-r+d,y-r-d);cx.lineTo(p.x+r+d,y-r-d);cx.lineTo(p.x+r,y-r);cx.fill();cx.fillStyle='#ffffff55';cx.fill();
+      cx.fillStyle=C[0];cx.fillRect(p.x-r,y-r,r*2,r*2);cx.fillStyle='#ffffff30';cx.fillRect(p.x-r,y-r,r*2,r*.35);face2(p.x,y-r*.1,r)}};
+  for(const a of G.al){if(a.gone||a===me)continue;const t=G.over?1:a.k,gx=a.px+(a.x-a.px)*t+.5,gy=a.py+(a.y-a.py)*t+.5;at(gx,gy,()=>buddy(gx,gy,G.cols[a.id-1],1.15,a.id%2))}
   /* the parade: painters Ruel caught follow his path */
-  G.fol.forEach((col,k)=>{const h=G.hist[G.hist.length-2-k*2];if(!h)return;const gx=h[0]+.5,gy=h[1]+.5;at(gx,gy,()=>ball(gx,gy,col,.75,true))});
+  G.fol.forEach((col,k)=>{const h=G.hist[G.hist.length-2-k*2];if(!h)return;const gx=h[0]+.5,gy=h[1]+.5;at(gx,gy,()=>buddy(gx,gy,col.col,.8,col.kind))});
   at(mx,my,()=>{const h=hOf(me.x,me.y),g=proj(mx,my,h),p=proj(mx,my,h+.9);G.ms=p;ell(g.x,g.y,p.s*.55,p.s*.18,'#0004');drawFace(p.x,p.y,p.s*1.35)});
   ents.sort((a,b)=>a.gy-b.gy);
   /* the island, far rows first */
