@@ -146,7 +146,13 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
 #beebar button b{font-size:20px}#beebar button:disabled{opacity:.55}#beebar button:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
 #wq{display:none;position:absolute;z-index:3;left:0;right:0;top:130px;justify-content:center;gap:12px;padding:0 12px}
 #wq button{min-width:120px;height:96px;border-radius:24px;font-size:clamp(26px,5vw,40px);font-weight:900;color:#fff;box-shadow:0 6px 0 #0004;padding:0 16px}
-#wq button.pic{font-size:56px}#wq button:disabled{opacity:.35}
+#wq button.pic{font-size:56px}
+#piano{display:none;position:absolute;inset:0;z-index:4;background:#17493fee;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
+#piano h2{font-size:clamp(28px,6vw,44px);font-weight:900}#piano p{font-size:20px;min-height:1.4em}
+#keys{display:flex;gap:6px;width:min(760px,96vw);height:min(46vh,300px)}
+#keys button{flex:1;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 6px 0 #0005;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:12px;font-size:clamp(18px,3vw,26px);font-weight:900;color:#33241a;touch-action:none}
+#keys button small{font-size:15px;font-weight:700;color:#7a5233}
+#keys button.next{background:#ffe27a;box-shadow:0 0 0 5px #f5ae34,0 6px 0 #0005}#keys button.on{transform:translateY(5px);box-shadow:0 1px 0 #0005}#wq button:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -171,10 +177,10 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
 <section id="play" class="screen">
   <canvas id="cv"></canvas>
   <div id="shop"><div class="order"><span id="cust" style="display:contents"></span><div class="bub" id="bub"></div></div><svg id="pie" viewBox="-110 -110 220 220"></svg><div class="shelf" id="shelf"></div></div>
-  <div id="beebar"><button data-u="b"></button><button data-u="sp"></button><button data-u="str"></button></div><div id="wq"></div><div id="pad"><button data-m="l" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button><button data-m="r" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-10 8z"/></svg></button><button data-m="j" aria-label="Jump">Jump</button></div>
+  <div id="beebar"><button data-u="b"></button><button data-u="sp"></button><button data-u="str"></button></div><div id="wq"></div><div id="piano"><h2 id="ph"></h2><p id="pp"></p><div id="keys"></div></div><div id="pad"><button data-m="l" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button><button data-m="r" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-10 8z"/></svg></button><button data-m="j" aria-label="Jump">Jump</button></div>
   <div class="hud"><button class="sq" id="quit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button>
   <div class="ask"><small id="qh"></small><b id="qt"></b><div class="pips" id="pips"></div></div>
-  <div class="sq st" id="hst"></div><button class="sq" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#33241a"/><path d="M16 8q4 4 0 8" stroke="#33241a" stroke-width="2.5" fill="none"/></svg></button></div>
+  <div class="sq st" id="hant" style="display:none"></div><div class="sq st" id="hst"></div><button class="sq" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#33241a"/><path d="M16 8q4 4 0 8" stroke="#33241a" stroke-width="2.5" fill="none"/></svg></button></div>
 </section>
 <section id="tug" class="screen"><button class="sq" id="tquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="field"><div class="mid"></div><div id="rg"><div class="rope"></div><div class="flag"></div></div><div class="tb l" id="tb0"></div><div class="tb r" id="tb1"></div></div><div class="sides"><div class="side" id="t0"></div><div class="side" id="t1"></div></div><div id="tcount"></div><div id="tover"><span id="tob" style="display:contents"></span><h2 id="tot"></h2><p id="top"></p><div class="row"><button class="btn" id="tagain">Play again</button><button class="btn plain" id="thome">Home</button></div></div></section>
 <section id="result" class="screen cover"><span id="rbear" style="display:contents"></span><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><div class="row"><button class="btn" id="again">Play again</button><button class="btn plain" id="rhome">Home</button></div></section>
@@ -293,7 +299,7 @@ $('kids').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.who=+b.datase
 $('snd').onclick=()=>{if(S.snd&&S.mus)S.mus=false;else if(S.snd)S.snd=false;else S.snd=S.mus=true;if(!S.snd)hush();save();tick();home()};
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>start(c.dataset.g));
 function start(g){if(g==='tug'){tugOpen();return}if(g==='jump'&&!S.jump){tick();speak('Bear Jump is coming soon!');$('cjs').textContent='Keep earning stars!';return}if(S.who>1&&okd!==S.who){askGrown('Is it really '+NAMES[S.who]+'?','Play',()=>{okd=S.who;start(g)});return}const b=blocked();if(b){$('sbear').innerHTML=bear(me(),1);$('sp').textContent=b==='wk'?'Bear Island opens on Saturday and Sunday. See you then!':`${NAMES[S.who]}, you used all your play time today. Come back another day!`;show('sleep');return}
-  cur=g;show('play');size();G={g,l:S.lv[S.who],n:0,miss:0,got:0,total:g==='pizza'?4:5,parts:[],msg:null,t:0};$('beebar').style.display=g==='bee'?'flex':'none';$('wq').style.display='none';$('pips').style.display=g==='bee'?'none':'';hst();
+  cur=g;show('play');size();G={g,l:S.lv[S.who],n:0,miss:0,got:0,total:g==='pizza'?4:5,parts:[],msg:null,t:0};$('beebar').style.display=g==='bee'?'flex':'none';$('hant').style.display=g==='bee'?'flex':'none';$('piano').style.display='none';$('wq').style.display='none';$('pips').style.display=g==='bee'?'none':'';hst();
   $('shop').classList.toggle('on',g==='pizza');cv.style.display=g==='pizza'?'none':'block';
   $('say').style.display='grid';$('pad').style.display=g==='jump'?'flex':'none';face();({slice:sliceInit,run:runInit,pizza:order,snake:snakeInit,jump:jumpInit,bee:beeInit,paint:paintInit})[g]();pips();last=performance.now()}
 function earn(i){today();S.stars[i]++;if(!Array.isArray(S.rd))S.rd=[0,0,0,0];if(S.rd[i]<DAYMAX){S.rd[i]++;S.race[i]++}save()}
@@ -474,9 +480,10 @@ function emo(s,x,y,z){cx.font=`${z}px ${FONT},"Noto Color Emoji","Apple Color Em
 /* ---------- Busy Ants: ants march out of their hole, bite the food and carry the crumbs home.
    Crumbs buy stronger bites, more ants and faster legs. Tapping the food takes a bite too. A golden sugar cube asks a word question:
    the right answer gives a star and lots of crumbs ---------- */
-const FOODS=[['🍪','cookie','kue'],['🍎','apple','apel'],['🍌','banana','pisang'],['🍞','bread','roti'],['🧀','cheese','keju'],['🍩','doughnut','donat'],['🥭','mango','mangga'],['🍉','watermelon','semangka'],['🍕','pizza','pizza'],['🎂','cake','kue ulang tahun'],['🍔','burger','burger'],['🍦','ice cream','es krim']];
+const FOODS=[['🍉','watermelon','semangka'],['🍪','cookie','kue'],['🍎','apple','apel'],['🍌','banana','pisang'],['🍞','bread','roti'],['🧀','cheese','keju'],['🍩','doughnut','donat'],['🥭','mango','mangga'],['🍕','pizza','pizza'],['🎂','cake','kue ulang tahun'],['🍔','burger','burger'],['🍦','ice cream','es krim']];
 const foodHP=i=>Math.round(30*1.8**i);
-const beeCost=(k,st)=>Math.round(k==='b'?8*1.35**(st.b-1):k==='sp'?12*1.55**st.sp:15*1.6**st.str);
+const beeLv=(k,st)=>k==='b'?st.b:st[k]+1,beeCost=(k,st)=>10*beeLv(k,st); /* 10, 20, 30... counting in tens */
+const PER=5; /* foods in each world */
 const beeNames={b:'More ants',sp:'Faster',str:'Stronger'};
 const beeMax={b:60,sp:12,str:20};
 const bite=st=>1+st.str;
@@ -487,15 +494,15 @@ function beeInit(){if(!Array.isArray(S.ant))S.ant=[null,null,null,null];const st
   beeAsk();beeBar();if(earned>0){st.h+=earned;say2(`Your ants found ${earned} crumbs while you were away!`,'#7a5233');speak('Your ants found crumbs while you were away!')}else speak('Watch your ants eat the food! Buy more ants to eat it faster.')}
 function newAnt(wait){return{s:0,x:0,y:0,a:R(0,628)/100,k:R(0,100)/100,wait:wait||0,tx:0,ty:0,load:0}}
 function beeSave(){if(!G||G.g!=='bee')return;S.ant[S.who]={...G.st,t:Date.now()};save()}
-function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);if($('qt').textContent!==t){$('qh').textContent=`Food ${G.st.fi+1}: the ${f[1]}`;$('qt').textContent=t}}
-function beeBar(){const st=G.st;$('beebar').querySelectorAll('button').forEach(b=>{const k=b.dataset.u,c=beeCost(k,st),max=st[k]>=beeMax[k],lv=k==='b'?st.b:st[k]+1;b.innerHTML=`<span>${beeNames[k]} (${lv})</span><b>${max?'All done!':c+' crumbs'}</b>`;b.disabled=max||st.h<c})}
+function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);$('hant').textContent='🐜 '+G.st.b;if($('qt').textContent!==t){$('qh').textContent=`World ${Math.floor(G.st.fi/PER)+1}, food ${G.st.fi%PER+1} of ${PER}: the ${f[1]}`;$('qt').textContent=t}}
+function beeBar(){const st=G.st;$('beebar').querySelectorAll('button').forEach(b=>{const k=b.dataset.u,c=beeCost(k,st),max=st[k]>=beeMax[k],lv=beeLv(k,st);b.innerHTML=`<span>${beeNames[k]} · level ${lv}</span><b>${max?'All done!':c+' crumbs'}</b>`;b.disabled=max||st.h<c})}
 $('beebar').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!G||G.g!=='bee')return;e.preventDefault();const k=b.dataset.u,st=G.st,c=beeCost(k,st);if(st.h<c||st[k]>=beeMax[k])return;st.h-=c;st[k]++;
   if(k==='b')G.bees.push(newAnt(0));notes([523,659,784],.07,.13);beeBar();$('qt').textContent='';beeAsk();beeSave()});
 const hole=()=>({x:W*.16,y:H*.74,r:Math.max(40,Math.min(W,H)*.075)});
 const food=()=>{const s=Math.max(.45,Math.min(1,.45+.55*G.st.hp/foodHP(G.st.fi))),big=Math.min(1.5,.8+.07*G.st.fi);return{x:W*.62,y:104+(H-200)*.5,r:Math.min(W,H)*.19*big*s}};
 function chomp(n,x,y,byTap){const st=G.st;n=Math.min(n,st.hp);st.hp-=n;if(byTap){st.h+=n;G.pops.push({x,y:y-20,t:.9,s:'+'+n})}
   for(let i=0;i<3;i++)G.crumbs.push({x,y,vx:R(-120,120),vy:R(-220,-60),t:.6});
-  if(st.hp<=0){const f=FOODS[st.fi%FOODS.length],fd=food();burst(fd.x,fd.y,'#f5ae34');burst(fd.x,fd.y,'#ffffff');win();got(fd.x,fd.y);say2(`Yum! ${f[1]} = ${f[2]}`,'#7a5233');speak(`Yum! The ants ate the ${f[1]}!`);st.fi++;st.hp=foodHP(st.fi);beeSave()}
+  if(st.hp<=0){const f=FOODS[st.fi%FOODS.length],fd=food();burst(fd.x,fd.y,'#f5ae34');burst(fd.x,fd.y,'#ffffff');win();got(fd.x,fd.y);say2(`Yum! ${f[1]} = ${f[2]}`,'#7a5233');speak(`Yum! The ants ate the ${f[1]}!`);st.fi++;st.hp=foodHP(st.fi);beeSave();if(st.fi%PER===0)setTimeout(()=>G&&G.g==='bee'&&pianoStart(),1400)}
   $('qt').textContent='';beeAsk();beeBar()}
 function beeTap(){}
 function goldAsk(){const q=wordQ(WL());G.wq=q;G.wqOn=true;ask(q.h,q.t,q.s);
@@ -509,12 +516,12 @@ function drawAnt(x,y,a,z,load){cx.save();cx.translate(x,y);cx.rotate(a);const le
   circ(-z*.6,0,z*.42,'#3b2412');circ(0,0,z*.3,'#4a2e17');circ(z*.55,0,z*.34,'#3b2412');cx.beginPath();cx.moveTo(z*.75,-z*.15);cx.lineTo(z*1.1,-z*.45);cx.moveTo(z*.75,z*.15);cx.lineTo(z*1.1,z*.45);cx.stroke();
   if(load)circ(z*1.05,0,z*.32,'#e8b46a');cx.restore()}
 function beeStep(dt){const st=G.st,h=hole(),f=food(),speed=Math.min(W,H)*(.16+.05*st.sp),fd=FOODS[st.fi%FOODS.length];
-  cx.fillStyle='#d9b77c';cx.fillRect(0,0,W,H);for(let i=0;i<40;i++){const x=(i*137.5)%W,y=104+((i*89.3)%(H-104));ell(x,y,6+(i%4)*3,3+(i%3)*2,'#c9a468')}
+  cx.fillStyle='#fbf8f1';cx.fillRect(0,0,W,H);for(let i=0;i<40;i++){const x=(i*137.5)%W,y=104+((i*89.3)%(H-104));ell(x,y,5+(i%4)*3,3+(i%3)*2,'#efe7d6')}
   ell(h.x,h.y+h.r*.1,h.r*2.3,h.r*1.2,'#a9693c');ell(h.x,h.y-h.r*.2,h.r*1.8,h.r*.9,'#b97a45');ell(h.x,h.y,h.r*.75,h.r*.4,'#3b2412');
   /* the food: it gets smaller as it is eaten */
   const sh=G.shake>0?Math.sin(G.t*90)*5:0;G.shake-=dt;ell(f.x,f.y+f.r*.85,f.r*.95,f.r*.22,'#0002');emo(fd[0],f.x+sh,f.y,f.r*1.9);
   const frac=st.hp/foodHP(st.fi);cx.fillStyle='#0004';cx.fillRect(f.x-60,f.y+f.r+16,120,12);cx.fillStyle='#2f7d5b';cx.fillRect(f.x-60,f.y+f.r+16,120*frac,12);
-  for(const b of G.bees){if(b.wait>0){b.wait-=dt;continue}if(!b.x){b.x=h.x;b.y=h.y}
+  for(const b of G.bees){if(G.piano){drawAnt(b.x||h.x,b.y||h.y,b.a,Math.max(11,Math.min(W,H)*.025),b.s===1);continue}if(b.wait>0){b.wait-=dt;continue}if(!b.x){b.x=h.x;b.y=h.y}
     if(b.s===0&&!b.tx){const a=R(0,628)/100;b.tx=f.x+Math.cos(a)*f.r*.8;b.ty=f.y+Math.sin(a)*f.r*.6}
     if(b.s===2){b.w-=dt;if(b.w<=0){b.s=1;b.load=Math.min(bite(st),Math.max(1,st.hp));chomp(b.load,b.x,b.y,false);b.tx=h.x;b.ty=h.y}}
     else{const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy),v=speed*dt;b.a=Math.atan2(dy,dx);
@@ -526,8 +533,21 @@ function beeStep(dt){const st=G.st,h=hole(),f=food(),speed=Math.min(W,H)*(.16+.0
   if(!G.gold&&!G.wqOn){G.goldIn-=dt;if(G.goldIn<=0){G.gold={x:W*(.3+R(0,55)/100),y:104+(H-240)*(.15+R(0,70)/100),r:Math.max(26,Math.min(W,H)*.05)};speak('A golden sugar cube! Tap it!')}}
   if(G.gold){const g=G.gold,p=1+Math.sin(G.t*5)*.08,r=g.r*p;circ(g.x,g.y,r*1.7,'#fff3a066');cx.fillStyle='#ffcf3a';cx.fillRect(g.x-r,g.y-r,r*2,r*2);cx.fillStyle='#fff3c4';cx.fillRect(g.x-r,g.y-r,r*2,r*.5);txt('?',g.x,g.y+4,r*1.1,'#fff','#a5651a')}
   G.pops=G.pops.filter(p=>(p.t-=dt)>0);for(const p of G.pops){p.y-=40*dt;cx.globalAlpha=Math.min(1,p.t*2);txt(p.s,p.x,p.y,24,'#fff','#7a5233');cx.globalAlpha=1}
+  const done=(st.fi%PER+(1-st.hp/foodHP(st.fi)))/PER,bw=Math.min(360,W*.5),bx=W/2-bw/2,by=118;txt('Next world',W/2,by,18,'#2c7fa3',null);cx.fillStyle='#d6e4ec';cx.fillRect(bx,by+14,bw,14);cx.fillStyle='#2c7fa3';cx.fillRect(bx,by+14,bw*done,14);txt('🎹',bx+bw+20,by+20,22,'#000',null);
   G.acc2=(G.acc2||0)+dt;if(G.acc2>.25){G.acc2=0;beeAsk();beeBar()}G.sv=(G.sv||0)+dt;if(G.sv>5){G.sv=0;beeSave()}
   fx(dt)}
+/* ---------- Piano time, between worlds: follow the glowing keys to play an old tune and learn the note names ---------- */
+const KEYS=[['C','do',262],['D','re',294],['E','mi',330],['F','fa',349],['G','sol',392],['A','la',440],['B','si',494],['C','do',523]];
+const SONGS=[['Twinkle, Twinkle, Little Star','0044554 3322110'],['Ode to Joy','2234432100122 11'],['Frère Jacques','0120 0120 234 234'],['Mary Had a Little Lamb','2101222 111 244']];
+function pianoStart(){const w=Math.floor(G.st.fi/PER),sg=SONGS[(w-1)%SONGS.length];G.piano={notes:sg[1].replace(/ /g,'').split('').map(Number),i:0,name:sg[0]};
+  $('ph').textContent=`World ${w+1}! Piano time`;$('pp').textContent=`Play "${sg[0]}". Tap the glowing key.`;
+  $('keys').innerHTML=KEYS.map((k,i)=>`<button data-k="${i}">${k[0]}<small>${k[1]}</small></button>`).join('');$('piano').style.display='flex';pianoGlow();speak('Piano time! Tap the glowing keys.')}
+function pianoGlow(){const n=G.piano.notes[G.piano.i];$('keys').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('next',i===n))}
+$('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!G||!G.piano)return;e.preventDefault();const i=+b.dataset.k,P=G.piano;
+  if(S.snd){try{audio();bell(KEYS[i][2],ac.currentTime+.01,.9,.2)}catch(_){}}b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150);
+  if(i!==P.notes[P.i]){$('pp').textContent=`That was ${KEYS[i][0]} (${KEYS[i][1]}). Find the glowing key!`;return}
+  P.i++;$('pp').textContent=`${KEYS[i][0]} (${KEYS[i][1]})! ${P.notes.length-P.i} notes to go`;
+  if(P.i>=P.notes.length){$('keys').querySelectorAll('button').forEach(x=>x.classList.remove('next'));$('pp').textContent=`You played "${P.name}"!`;const r=b.getBoundingClientRect();got(r.left+r.width/2,r.top);setTimeout(()=>{win();if(G&&G.piano){G.piano=null;$('piano').style.display='none';beeSave()}},1300)}else pianoGlow()});
 
 /* ---------- Paint Island, in 3D: leave your colour, go round some land and come back home to colour it all in.
    Cross a computer painter's trail to catch it: it joins your parade and its land becomes yours. Drive through the right word for a star ---------- */
