@@ -125,7 +125,10 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
 #rg .rope{position:absolute;left:10%;right:10%;top:55%;height:12px;border-radius:6px;background:repeating-linear-gradient(60deg,#c99a5b 0 10px,#a4743c 10px 20px)}
 #rg .flag{position:absolute;left:50%;top:55%;width:18px;height:46px;margin-left:-9px;background:#cf3f4f;border-radius:4px}
 #field .tb{width:18%;z-index:1;transition:transform .2s}#field .tb svg{height:100%;width:100%}
-#field .tb.l{left:1%}#field .tb.r{right:1%}#field .tb.l.pull{transform:rotate(-12deg) translateX(-8px)}#field .tb.r.pull{transform:rotate(12deg) translateX(8px)}
+#field .tb.l{left:1%}#field .tb.r{right:1%}#field .tb.l2{left:14%;z-index:0}#field .tb.r2{right:14%;z-index:0}#field .tb.l2.pull{transform:rotate(-12deg) translateX(-8px)}#field .tb.r2.pull{transform:rotate(12deg) translateX(8px)}
+#tset{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2;flex-wrap:wrap;justify-content:center;width:max-content;max-width:70%}#tset button{background:#fff8;border-radius:14px;padding:8px 14px;font-weight:900;font-size:17px;border:3px solid transparent}#tset button.on{background:#ffd23a;border-color:#fff}
+.sides.n4 .side{padding:6px;gap:6px}.sides.n4 .side .who svg{width:min(80px,10vw)}.sides.n4 .side .who button{width:40px;height:48px}.sides.n4 .ans{gap:5px}.sides.n4 .side .ans button{font-size:clamp(24px,3.4vw,40px)}.sides.n4 .side .q{font-size:clamp(28px,4.4vw,52px)}
+.side.tm0{background:#ffe6ee}.side.tm1{background:#e3edff}.sides.n4 .side.tm1:nth-child(3){margin-left:10px}#field .tb.l.pull{transform:rotate(-12deg) translateX(-8px)}#field .tb.r.pull{transform:rotate(12deg) translateX(8px)}
 .sides{display:flex;gap:10px;height:66%;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
 .side{flex:1;min-width:0;background:#fff3d6;border-radius:24px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;position:relative;border:6px solid transparent;transition:border-color .2s}
 .side.ok{border-color:#2f7d5b}.side.no{border-color:#cf3f4f;animation:shake .4s}
@@ -214,7 +217,7 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
   <div class="sq st" id="hant" style="display:none"></div><div class="sq st" id="hst"></div><button class="sq" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#33241a"/><path d="M16 8q4 4 0 8" stroke="#33241a" stroke-width="2.5" fill="none"/></svg></button></div>
 </section>
 <section id="pparty" class="screen"><button class="sq" id="ppquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="ppset"></div><div id="ppgrid"></div><div id="ppcount"></div><div id="ppover"><h2 id="ppot"></h2><p id="ppop"></p><div class="row"><button class="btn" id="ppagain">Play again</button><button class="btn" id="ppnew">Another song</button><button class="btn plain" id="pphome">Home</button></div></div></section>
-<section id="tug" class="screen"><button class="sq" id="tquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="field"><div class="mid"></div><div id="rg"><div class="rope"></div><div class="flag"></div></div><div class="tb l" id="tb0"></div><div class="tb r" id="tb1"></div></div><div class="sides"><div class="side" id="t0"></div><div class="side" id="t1"></div></div><div id="tcount"></div><div id="tover"><span id="tob" style="display:contents"></span><h2 id="tot"></h2><p id="top"></p><div class="row"><button class="btn" id="tagain">Play again</button><button class="btn plain" id="thome">Home</button></div></div></section>
+<section id="tug" class="screen"><button class="sq" id="tquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="field"><div class="mid"></div><div id="rg"><div class="rope"></div><div class="flag"></div></div><div class="tb l" id="tb0"></div><div class="tb r" id="tb1"></div><div class="tb l2" id="tb2"></div><div class="tb r2" id="tb3"></div><div id="tset"></div></div><div class="sides" id="tsides"></div><div id="tcount"></div><div id="tover"><span id="tob" style="display:flex;gap:12px;justify-content:center"></span><h2 id="tot"></h2><p id="top"></p><div class="row"><button class="btn" id="tagain">Play again</button><button class="btn plain" id="thome">Home</button></div></div></section>
 <section id="result" class="screen cover"><span id="rbear" style="display:contents"></span><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><div class="row"><button class="btn" id="again">Play again</button><button class="btn plain" id="rhome">Home</button></div></section>
 <section id="sleep" class="screen cover"><span id="sbear" style="display:contents"></span><h2>Bear is sleeping</h2><p id="sp"></p><div class="row"><button class="btn plain" id="shome">Home</button></div></section>
 
@@ -528,7 +531,7 @@ function beeInit(){if(!Array.isArray(S.ant))S.ant=[null,null,null,null];const st
   beeAsk();beeBar();if(earned>0){st.h+=earned;say2(`Your ants found ${earned} crumbs while you were away!`,'#7a5233');speak('Your ants found crumbs while you were away!')}else speak('Watch your ants eat the food! Buy more ants to eat it faster.')}
 function newAnt(wait){return{s:0,x:0,y:0,a:R(0,628)/100,k:R(0,100)/100,wait:wait||0,tx:0,ty:0,load:0}}
 function beeSave(){if(!G||G.g!=='bee')return;S.ant[S.who]={...G.st,t:Date.now()};save()}
-function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);$('hant').textContent='🐜 '+G.st.b;if($('qt').textContent!==t){$('qh').textContent=`World ${Math.floor(G.st.fi/PER)+1}, food ${G.st.fi%PER+1} of ${PER}: the ${f[1]}`;$('qt').textContent=t}}
+function beeAsk(){if(G.wqOn)return;const f=FOODS[G.st.fi%FOODS.length],t='Crumbs '+Math.floor(G.st.h);$('hant').textContent='🐜 '+G.st.b;if($('qt').textContent!==t){$('qh').textContent=`${G.st.tro?'🏆'.repeat(Math.min(5,G.st.tro))+(G.st.tro>5?' x'+G.st.tro:'')+' ':''}World ${Math.floor(G.st.fi/PER)+1}, food ${G.st.fi%PER+1} of ${PER}: the ${f[1]}`;$('qt').textContent=t}}
 function beeBar(){const st=G.st;$('beebar').querySelectorAll('button').forEach(b=>{const k=b.dataset.u,c=beeCost(k,st),max=st[k]>=beeMax[k],lv=beeLv(k,st);b.innerHTML=`<span>${beeNames[k]} · level ${lv}</span><b>${max?'All done!':c+' crumbs'}</b>`;b.disabled=max||st.h<c})}
 $('beebar').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!G||G.g!=='bee')return;e.preventDefault();const k=b.dataset.u,st=G.st,c=beeCost(k,st);if(st.h<c||st[k]>=beeMax[k])return;st.h-=c;st[k]++;
   if(k==='b')G.bees.push(newAnt(0));notes([523,659,784],.07,.13);beeBar();$('qt').textContent='';beeAsk();beeSave()});
@@ -581,7 +584,7 @@ $('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');
   if(S.snd){try{audio();bell(KEYS[i][2],ac.currentTime+.01,.9,.2)}catch(_){}}b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150);
   if(i!==P.notes[P.i]){$('pp').textContent=`That was ${KEYS[i][0]} (${KEYS[i][1]}). Find the glowing key!`;return}
   P.i++;$('pp').textContent=`${KEYS[i][0]} (${KEYS[i][1]})! ${P.notes.length-P.i} notes to go`;
-  if(P.i>=P.notes.length){$('keys').querySelectorAll('button').forEach(x=>x.classList.remove('next'));$('pp').textContent=`You played "${P.name}"!`;const r=b.getBoundingClientRect();got(r.left+r.width/2,r.top);setTimeout(()=>{win();if(G&&G.piano){G.piano=null;$('piano').style.display='none';beeSave()}},1300)}else pianoGlow()});
+  if(P.i>=P.notes.length){$('keys').querySelectorAll('button').forEach(x=>x.classList.remove('next'));const r=b.getBoundingClientRect();got(r.left+r.width/2,r.top);const wd=Math.floor(G.st.fi/PER);if(wd%5===0){G.st.tro=(G.st.tro||0)+1;for(let k=0;k<3;k++)setTimeout(()=>G&&got(r.left+r.width/2,r.top),250*(k+1));$('pp').textContent=`🏆 Trophy! You finished ${wd} worlds! 3 extra stars!`;speak('Trophy! You finished '+wd+' worlds!')}else $('pp').textContent=`You played "${P.name}"! ${5-wd%5} more world${5-wd%5===1?'':'s'} to the next trophy.`;setTimeout(()=>{win();if(G&&G.piano){G.piano=null;$('piano').style.display='none';beeSave()}},wd%5===0?3200:1300)}else pianoGlow()});
 
 /* ---------- Paint Island, in 3D: leave your colour, go round some land and come back home to colour it all in.
    Cross a computer painter's trail to catch it: it joins your parade and its land becomes yours. Drive through the right word for a star ---------- */
@@ -759,29 +762,39 @@ function ppEnd(){if(!PP)return;PP.live=false;clearInterval(ppTimer);save();win()
   $('ppover').classList.add('on');speak($('ppot').textContent)}
 $('ppagain').onclick=()=>{tick();$('ppover').classList.remove('on');ppStart()};$('ppnew').onclick=()=>{tick();ppSetup()};
 $('pphome').onclick=$('ppquit').onclick=()=>{if(PP){PP.live=false;clearInterval(ppTimer)}$('ppcount').style.display='none';hush();save();home()};
-/* ---------- Tug of War: two players at once, each with their own sums. Every right answer pulls the rope and earns a star ---------- */
-const WIN=5,TC=['#cf3f4f','#2c7fa3','#7a4a9c'];let T=null,tTimer=0;
+/* ---------- Tug of War: 2 players, or 4 in two teams (left: slots 0 and 2, right: slots 1 and 3).
+   Each player answers their own sums at their own level, or everyone gets the same question at the easiest level of the players. ---------- */
+const TC=['#cf3f4f','#2c7fa3','#7a4a9c'];let T=null,tTimer=0,tugN=2,tugSame=false;
+const tWin=()=>T.n===4?8:5,tSlots=()=>T.n===4?[0,2,1,3]:[0,1];
+function tugNew(p){const a=S.who<2?S.who:0;p=p||[a,1-a,2,3];T={n:tugN,same:tugSame,p,ready:[0,0,0,0],sc:[0,0],got:[0,0,0,0],q:[null,null,null,null],lock:[0,0,0,0],live:false,over:false}}
 function tugOpen(){today();const d=new Date().getDay();if(S.wk&&d>0&&d<6){$('sbear').innerHTML=bear(me(),1);$('sp').textContent='Bear Island opens on Saturday and Sunday. See you then!';show('sleep');return}
-  const a=S.who<2?S.who:0;T={p:[a,a===0?1:0],ready:[0,0],sc:[0,0],got:[0,0],q:[null,null],lock:[0,0],live:false,over:false};$('tover').classList.remove('on');show('tug');tick();tugDraw()}
+  tugNew(T&&T.p);$('tover').classList.remove('on');show('tug');tick();tugDraw()}
 const outOfTime=i=>i<2&&S.used[i]>=S.mins*60;
-function tugBears(){for(const s of[0,1])$('tb'+s).innerHTML=bear(S.look[T.p[s]]);$('rg').style.transform=`translateX(${(T.sc[1]-T.sc[0])*7}%)`}
-function tugDraw(){tugBears();for(const s of[0,1]){const e=$('t'+s),i=T.p[s];e.className='side';
-  if(!T.live&&!T.over){const no=outOfTime(i);e.innerHTML=`<div class="who"><button data-c="-1" aria-label="Change player">\u25c0</button>${bear(S.look[i])}<button data-c="1" aria-label="Change player">\u25b6</button></div><h3>${NAMES[i]}</h3>`+(no?`<p class="note">${NAMES[i]} has no play time left today. Choose someone else.</p>`:T.ready[s]?'<p class="note">Ready! Waiting for the other player\u2026</p>':'<button class="btn" data-r>I\u2019m ready!</button>')}
-  else{e.innerHTML=`<h3>${NAMES[i]} <small>${star(1)}${T.got[s]}</small></h3><div class="lane5">${Array.from({length:WIN},(_,k)=>`<i class="${k<T.sc[s]?'d':''}"></i>`).join('')}</div><div class="q">${T.q[s]?T.q[s].t||T.q[s].ans:''}</div><div class="ans">${T.q[s]?T.q[s].opt.map((n,k)=>`<button data-a="${n}" style="background:${TC[k]}">${n}</button>`).join(''):''}</div><p class="note" id="tn${s}"></p>`}}}
-function tugQ(s){const q=question(S.lv[T.p[s]]);q.opt=shuffle([q.ans,...shuffle([...q.wrong]).slice(0,2)]);if(q.l===0)q.t='';T.q[s]=q}
+function tugBears(){for(let s=0;s<4;s++){const e=$('tb'+s);e.style.display=s<T.n?'':'none';if(s<T.n)e.innerHTML=bear(S.look[T.p[s]])}$('rg').style.transform=`translateX(${(T.sc[1]-T.sc[0])*7*5/tWin()}%)`}
+function tugDraw(){tugBears();const box=$('tsides'),sl=tSlots();box.className='sides n'+T.n;
+  if(box.children.length!==T.n||[...box.children].some((c,k)=>c.id!=='t'+sl[k]))box.innerHTML=sl.map(s=>`<div class="side" id="t${s}"></div>`).join('');
+  $('tset').innerHTML=!T.live&&!T.over?`<button data-tn="2" class="${T.n===2?'on':''}">2 players</button><button data-tn="4" class="${T.n===4?'on':''}">4 players</button><button data-ts class="${T.same?'on':''}">${T.same?'Same question for all':'Own questions each'}</button>`:'';
+  for(const s of sl){const e=$('t'+s),i=T.p[s];e.className='side'+(T.n===4?' tm'+s%2:'');
+  if(!T.live&&!T.over){const no=outOfTime(i);e.innerHTML=`<div class="who"><button data-c="-1" aria-label="Change player">\u25c0</button>${bear(S.look[i])}<button data-c="1" aria-label="Change player">\u25b6</button></div><h3>${NAMES[i]}</h3>`+(no?`<p class="note">${NAMES[i]} has no play time left today. Choose someone else.</p>`:T.ready[s]?'<p class="note">Ready! Waiting for the others\u2026</p>':'<button class="btn" data-r>I\u2019m ready!</button>')}
+  else{const t=s%2;e.innerHTML=`<h3>${NAMES[i]} <small>${star(1)}${T.got[s]}</small></h3><div class="lane5">${Array.from({length:tWin()},(_,k)=>`<i class="${k<T.sc[t]?'d':''}"></i>`).join('')}</div><div class="q">${T.q[s]?T.q[s].t||T.q[s].ans:''}</div><div class="ans">${T.q[s]?T.q[s].opt.map((n,k)=>`<button data-a="${n}" style="background:${TC[k]}">${n}</button>`).join(''):''}</div><p class="note" id="tn${s}">${T.same&&T.live?'Same question. Be quick!':''}</p>`}}}
+function tugQ(s){const lv=T.same?Math.min(...T.p.slice(0,T.n).map(i=>S.lv[i])):S.lv[T.p[s]],q=question(lv);q.opt=shuffle([q.ans,...shuffle([...q.wrong]).slice(0,2)]);if(q.l===0)q.t='';
+  if(T.same){for(let k=0;k<T.n;k++){T.q[k]=q;T.lock[k]=0}}else T.q[s]=q}
 function tugGo(){let n=3;const c=$('tcount');c.style.display='grid';c.textContent=n;tone(523);const k=setInterval(()=>{n--;if(n>0){c.textContent=n;tone(523)}else{clearInterval(k);c.textContent='Pull!';notes([523,784]);setTimeout(()=>c.style.display='none',600);
-  tugQ(0);tugQ(1);T.live=true;tugDraw();clearInterval(tTimer);let ac2=0;tTimer=setInterval(()=>{if(!T||!T.live||document.hidden)return;ac2++;for(const s of[0,1])if(T.p[s]<2)S.used[T.p[s]]++;if(ac2%5===0)save()},1000)}},800)}
-function tugEnd(w){T.live=false;T.over=true;clearInterval(tTimer);S.stars[T.p[w]]+=2;save();tugBears();win();
-  $('tob').innerHTML=bear(S.look[T.p[w]]);$('tot').textContent=NAMES[T.p[w]]+' wins!';$('top').textContent=`${NAMES[T.p[w]]} got ${T.got[w]+2} stars, with 2 extra for winning. ${NAMES[T.p[1-w]]} got ${T.got[1-w]} star${T.got[1-w]===1?'':'s'}. Great pulling, both of you!`;
+  if(T.same)tugQ(0);else for(let s=0;s<T.n;s++)tugQ(s);T.live=true;tugDraw();clearInterval(tTimer);let ac2=0;tTimer=setInterval(()=>{if(!T||!T.live||document.hidden)return;ac2++;for(let s=0;s<T.n;s++)if(T.p[s]<2)S.used[T.p[s]]++;if(ac2%5===0)save()},1000)}},800)}
+function tugEnd(w){T.live=false;T.over=true;clearInterval(tTimer);const team=[0,1,2,3].filter(s=>s<T.n&&s%2===w),lose=[0,1,2,3].filter(s=>s<T.n&&s%2!==w);team.forEach(s=>S.stars[T.p[s]]+=2);save();tugBears();win();
+  const nm=a=>a.map(s=>NAMES[T.p[s]]).join(' and '),gotx=a=>a.map(s=>`${NAMES[T.p[s]]} got ${T.got[s]+(a===team?2:0)} star${T.got[s]+(a===team?2:0)===1?'':'s'}.`).join(' ');
+  $('tob').innerHTML=team.map(s=>bear(S.look[T.p[s]])).join('');$('tot').textContent=nm(team)+(team.length>1?' win!':' wins!');$('top').textContent=`${gotx(team)} That includes 2 extra for winning. ${gotx(lose)} Great pulling, everyone!`;
   setTimeout(()=>{if(T&&T.over){$('tover').classList.add('on');speak($('tot').textContent)}},700)}
-for(const s of[0,1])$('t'+s).addEventListener('pointerdown',e=>{if(!T)return;const b=e.target.closest('button');if(!b)return;e.preventDefault();
-  if(b.dataset.c&&!T.live&&!T.over){let i=T.p[s];do{i=(i+ +b.dataset.c+4)%4}while(i===T.p[1-s]);T.p[s]=i;T.ready[s]=0;tick();tugDraw();return}
-  if(b.dataset.r!==undefined&&!T.live){if(outOfTime(T.p[s]))return;T.ready[s]=1;tick();tugDraw();if(T.ready[0]&&T.ready[1])tugGo();return}
-  if(b.dataset.a!==undefined&&T.live&&Date.now()>T.lock[s]){const side=$('t'+s);
-    if(+b.dataset.a===T.q[s].ans){T.sc[s]++;T.got[s]++;earn(T.p[s]);good();const r=b.getBoundingClientRect();fly(r.left+r.width/2,r.top+r.height/2,'tb'+s);
-      const tb=$('tb'+s);tb.classList.add('pull');setTimeout(()=>tb.classList.remove('pull'),250);if(T.sc[s]>=WIN){tugEnd(s);tugDraw();return}tugQ(s);tugDraw();$('t'+s).classList.add('ok');setTimeout(()=>$('t'+s)&&$('t'+s).classList.remove('ok'),300)}
+$('tset').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!T||T.live||T.over)return;e.preventDefault();
+  if(b.dataset.tn){tugN=+b.dataset.tn;const p=T.p;tugNew(p)}if(b.dataset.ts!==undefined){tugSame=!tugSame;T.same=tugSame}tick();tugDraw()});
+$('tsides').addEventListener('pointerdown',e=>{if(!T)return;const b=e.target.closest('button'),sd=e.target.closest('.side');if(!b||!sd)return;e.preventDefault();const s=+sd.id.slice(1);
+  if(b.dataset.c&&!T.live&&!T.over){const used=T.p.slice(0,T.n).filter((_,k)=>k!==s);let i=T.p[s];do{i=(i+ +b.dataset.c+4)%4}while(used.includes(i));const j=T.p.indexOf(i);if(j>=T.n)T.p[j]=T.p[s];T.p[s]=i;T.ready[s]=0;tick();tugDraw();return}
+  if(b.dataset.r!==undefined&&!T.live){if(outOfTime(T.p[s]))return;T.ready[s]=1;tick();tugDraw();if(T.ready.slice(0,T.n).every(x=>x))tugGo();return}
+  if(b.dataset.a!==undefined&&T.live&&Date.now()>T.lock[s]){const side=$('t'+s),t=s%2;
+    if(+b.dataset.a===T.q[s].ans){T.sc[t]++;T.got[s]++;earn(T.p[s]);good();const r=b.getBoundingClientRect();fly(r.left+r.width/2,r.top+r.height/2,'tb'+s);
+      const tb=$('tb'+s);tb.classList.add('pull');setTimeout(()=>tb.classList.remove('pull'),250);if(T.sc[t]>=tWin()){tugEnd(t);tugDraw();return}tugQ(s);tugDraw();$('t'+s).classList.add('ok');setTimeout(()=>$('t'+s)&&$('t'+s).classList.remove('ok'),300)}
     else{bad();T.lock[s]=Date.now()+1200;side.classList.remove('no');void side.offsetWidth;side.classList.add('no');b.style.opacity=.35;const n=$('tn'+s);if(n)n.textContent='Oops! Wait a moment\u2026'}}});
-$('tagain').onclick=()=>{const p=T.p;T={p,ready:[0,0],sc:[0,0],got:[0,0],q:[null,null],lock:[0,0],live:false,over:false};$('tover').classList.remove('on');tick();tugDraw()};
+$('tagain').onclick=()=>{tugNew(T.p);$('tover').classList.remove('on');tick();tugDraw()};
 $('thome').onclick=$('tquit').onclick=()=>{if(T){T.live=false;clearInterval(tTimer)}T=null;$('tcount').style.display='none';hush();save();home()};
 /* ---------- star shop: tap to try on, then buy ---------- */
 let tryOn=null;
