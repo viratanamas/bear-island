@@ -31,7 +31,7 @@ h1{font-size:clamp(34px,8vw,58px);line-height:1;font-weight:900}
 .kid small{display:block;font-size:16px;color:#ffdf9b}
 .kid.on{background:var(--cream);color:var(--ink);border-color:var(--honey)}
 .kid.on small{color:#8a5406}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.games .card svg{max-height:70px}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.games .card svg{max-height:70px}
 .card.duo{background:#ffb86b}.card.duo span{font-weight:900}
 #cj.soon{background:#d3dcda!important}#cj.soon svg{opacity:.45}
 @media(max-width:760px){.games{grid-template-columns:repeat(3,1fr)}}
@@ -147,6 +147,34 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
 #wq{display:none;position:absolute;z-index:3;left:0;right:0;top:130px;justify-content:center;gap:12px;padding:0 12px}
 #wq button{min-width:120px;height:96px;border-radius:24px;font-size:clamp(26px,5vw,40px);font-weight:900;color:#fff;box-shadow:0 6px 0 #0004;padding:0 16px}
 #wq button.pic{font-size:56px}
+#pparty{padding:0;background:linear-gradient(#26407a,#172a55);color:#fff}
+#ppquit{position:absolute;left:12px;top:max(10px,env(safe-area-inset-top));z-index:5}
+#ppset{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 16px 24px;text-align:center}
+#ppset h2{font-size:clamp(28px,5vw,40px);font-weight:900}#ppset h3{font-size:20px;font-weight:800;margin-top:4px}
+.ppcount{display:flex;gap:10px}.ppcount button,.ppsongs button{background:#fff3;color:#fff;border-radius:16px;font-weight:900;border:3px solid transparent}
+.ppcount button{width:64px;height:64px;font-size:30px}.ppcount button.on,.ppsongs button.on{background:#ffd23a;color:#33241a;border-color:#fff}
+.ppsongs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;width:min(900px,100%)}.ppsongs button{padding:10px;font-size:17px;min-height:50px}
+.ppslots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ppslot{background:#fff8ec;color:#33241a;border-radius:18px;padding:10px;width:190px;border:5px solid var(--c)}
+.ppslot .who{display:flex;align-items:center;justify-content:center;gap:4px}.ppslot .who svg{width:70px;height:70px}.ppslot .who button{font-size:24px;width:40px;height:48px}
+.ppslot h4{font-size:20px;font-weight:900}.ppslot .hb{margin-top:6px;width:100%;border-radius:12px;padding:8px;background:#e8dcc6;font-weight:800;font-size:15px}
+.ppslot .hb.off{background:#2c5fb3;color:#fff}
+#ppgrid{position:absolute;inset:0;display:none;gap:6px;padding:6px;padding-top:max(6px,env(safe-area-inset-top))}
+#ppgrid.on{display:grid}#ppgrid.n1{grid-template:1fr/1fr}#ppgrid.n2{grid-template:1fr/1fr 1fr}#ppgrid.n3,#ppgrid.n4{grid-template:1fr 1fr/1fr 1fr}
+.pl{background:#fff8ec;color:#33241a;border-radius:18px;display:flex;flex-direction:column;padding:8px;min-height:0;min-width:0;position:relative;border:5px solid var(--c);overflow:hidden}
+.pl header{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding-left:56px}#ppgrid .pl:not(:first-child) header{padding-left:0}
+.pl header svg{width:40px;height:40px;flex:none}.pl .bar{flex:1;height:12px;background:#e8dcc6;border-radius:6px;overflow:hidden}.pl .bar i{display:block;height:100%;background:var(--c);transition:width .2s}
+.pl .stf{flex:1;min-height:50px;width:100%}.pl .msg{text-align:center;font-weight:800;min-height:1.3em;font-size:16px}
+.pl .kb{position:relative;display:flex;height:42%;min-height:80px;gap:3px;touch-action:none}
+.pl .kb button{flex:1;min-width:0;background:#fff;border:2px solid #33241a;border-radius:0 0 10px 10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-weight:900;font-size:clamp(14px,2.4vw,22px);padding-bottom:6px;color:#33241a;touch-action:none}
+.pl .kb button small{font-size:clamp(10px,1.4vw,13px);font-weight:700}
+.pl .kb button.glow{background:#ffe27a;box-shadow:0 0 16px #ffc800 inset}.pl .kb button.on{background:#9fe0a5}.pl .kb button.bad{background:#f7b0b0}
+.pl .kb .bk{position:absolute;top:0;height:55%;width:7%;background:#2a2a2a;border-radius:0 0 6px 6px;pointer-events:none}
+.pl .fin{position:absolute;inset:0;background:#fff8ecee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:900}
+.pl .fin b{font-size:clamp(34px,6vw,60px);color:var(--c)}.pl .fin svg{width:60px;height:60px}
+#ppover{position:absolute;inset:0;z-index:6;display:none;background:#172a55f2;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
+#ppover.on{display:flex}#ppover h2{font-size:clamp(30px,6vw,48px);font-weight:900}#ppover p{font-size:19px;max-width:640px}#ppover .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#ppcount{position:absolute;inset:0;z-index:6;display:none;place-items:center;font-size:120px;font-weight:900;color:#fff;text-shadow:0 6px 0 #0005;pointer-events:none}
 #piano{display:none;position:absolute;inset:0;z-index:4;background:#17493fee;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
 #piano h2{font-size:clamp(28px,6vw,44px);font-weight:900}#piano p{font-size:20px;min-height:1.4em}
 #keys{display:flex;gap:6px;width:min(760px,96vw);height:min(46vh,300px)}
@@ -168,6 +196,7 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
     <button class="card duo" data-g="tug"><svg viewBox="0 0 120 80"><path d="M8 52h104" stroke="#a4743c" stroke-width="7" stroke-linecap="round"/><path d="M57 40h6v24h-6z" fill="#cf3f4f"/><g id="i6"></g><g id="i7"></g></svg><span>Tug of War</span><small>Two players together!</small></button>
     <button class="card" data-g="bee" style="background:#e9d3a8"><svg viewBox="0 0 120 80"><path d="M4 74q26-34 52 0z" fill="#a9693c"/><ellipse cx="30" cy="70" rx="9" ry="5" fill="#3b2412"/><circle cx="92" cy="44" r="22" fill="#d43d35"/><path d="M92 22q2-9 10-11" stroke="#6b4423" stroke-width="4" fill="none"/><ellipse cx="102" cy="16" rx="8" ry="4" fill="#4aa35c"/><path d="M75 44a6 6 0 0 1 0 14z" fill="#e9d3a8"/><g fill="#3b2412"><circle cx="56" cy="62" r="4"/><circle cx="62" cy="60" r="3.500"/><circle cx="67" cy="58" r="4.500"/></g><path d="M54 66l-3 4M60 64l-1 5M66 62l2 5M57 58l-3-4M62 57l1-5M67 54l3-4" stroke="#3b2412" stroke-width="1.500"/></svg><span>Busy Ants</span><small>Eat all the food</small></button>
     <button class="card" data-g="paint" style="background:#c9e7f5"><svg viewBox="0 0 120 80"><path d="M10 10h50v40H10z" fill="#f58a1f"/><path d="M60 30h50v40H60z" fill="#3560c9"/><path d="M60 10h22v20H60z" fill="#f5b26b"/><g id="i8"></g></svg><span>Paint Island</span><small>Colour the most land</small></button>
+    <button class="card duo" data-g="pparty" style="background:#c8c2f0"><svg viewBox="0 0 120 80"><rect x="8" y="30" width="104" height="44" rx="6" fill="#fff" stroke="#33241a" stroke-width="3"/><path d="M21 30v44M34 30v44M47 30v44M60 30v44M73 30v44M86 30v44M99 30v44" stroke="#33241a" stroke-width="2"/><path d="M17 30h8v24h-8zM30 30h8v24h-8zM56 30h8v24h-8zM69 30h8v24h-8zM82 30h8v24h-8z" fill="#33241a"/><circle cx="38" cy="16" r="6" fill="#2c5fb3"/><path d="M43 16V2l12 4" stroke="#2c5fb3" stroke-width="3" fill="none"/><circle cx="80" cy="18" r="6" fill="#e0457b"/><path d="M85 18V4" stroke="#e0457b" stroke-width="3"/></svg><span>Piano Party</span><small>1 to 4 players, read the notes</small></button>
     <button class="card" data-g="jump" id="cj" style="background:#f2c6dd"><svg viewBox="0 0 120 80"><path d="M0 66h44v14H0zM76 66h44v14H76z" fill="#2f8a4c"/><path d="M44 72h32v8H44z" fill="#3f9fc4"/><circle cx="98" cy="22" r="13" fill="#7a4a9c"/><path d="M98 35v13" stroke="#fff" stroke-width="2"/><g id="i5"></g></svg><span>Bear Jump</span><small id="cjs"></small></button>
   </div>
   <div class="foot"><div class="time"><span id="left"></span><div class="bar"><i id="leftbar"></i></div></div><button class="mini" id="snd"></button><button class="mini" id="grown">Grown-ups</button></div>
@@ -182,6 +211,7 @@ dialog .err{color:#a5222f;min-height:1.4em;font-size:16px}
   <div class="ask"><small id="qh"></small><b id="qt"></b><div class="pips" id="pips"></div></div>
   <div class="sq st" id="hant" style="display:none"></div><div class="sq st" id="hst"></div><button class="sq" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#33241a"/><path d="M16 8q4 4 0 8" stroke="#33241a" stroke-width="2.5" fill="none"/></svg></button></div>
 </section>
+<section id="pparty" class="screen"><button class="sq" id="ppquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="ppset"></div><div id="ppgrid"></div><div id="ppcount"></div><div id="ppover"><h2 id="ppot"></h2><p id="ppop"></p><div class="row"><button class="btn" id="ppagain">Play again</button><button class="btn" id="ppnew">Another song</button><button class="btn plain" id="pphome">Home</button></div></div></section>
 <section id="tug" class="screen"><button class="sq" id="tquit" aria-label="Go home"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v9h-6v-6H9v6H3z" fill="#33241a"/></svg></button><div id="field"><div class="mid"></div><div id="rg"><div class="rope"></div><div class="flag"></div></div><div class="tb l" id="tb0"></div><div class="tb r" id="tb1"></div></div><div class="sides"><div class="side" id="t0"></div><div class="side" id="t1"></div></div><div id="tcount"></div><div id="tover"><span id="tob" style="display:contents"></span><h2 id="tot"></h2><p id="top"></p><div class="row"><button class="btn" id="tagain">Play again</button><button class="btn plain" id="thome">Home</button></div></div></section>
 <section id="result" class="screen cover"><span id="rbear" style="display:contents"></span><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><div class="row"><button class="btn" id="again">Play again</button><button class="btn plain" id="rhome">Home</button></div></section>
 <section id="sleep" class="screen cover"><span id="sbear" style="display:contents"></span><h2>Bear is sleeping</h2><p id="sp"></p><div class="row"><button class="btn plain" id="shome">Home</button></div></section>
@@ -298,7 +328,7 @@ function home(){G=null;show('home');today();
 $('kids').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.who=+b.dataset.k;okd=-1;save();tick();home()}};
 $('snd').onclick=()=>{if(S.snd&&S.mus)S.mus=false;else if(S.snd)S.snd=false;else S.snd=S.mus=true;if(!S.snd)hush();save();tick();home()};
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>start(c.dataset.g));
-function start(g){if(g==='tug'){tugOpen();return}if(g==='jump'&&!S.jump){tick();speak('Bear Jump is coming soon!');$('cjs').textContent='Keep earning stars!';return}if(S.who>1&&okd!==S.who){askGrown('Is it really '+NAMES[S.who]+'?','Play',()=>{okd=S.who;start(g)});return}const b=blocked();if(b){$('sbear').innerHTML=bear(me(),1);$('sp').textContent=b==='wk'?'Bear Island opens on Saturday and Sunday. See you then!':`${NAMES[S.who]}, you used all your play time today. Come back another day!`;show('sleep');return}
+function start(g){if(g==='tug'){tugOpen();return}if(g==='pparty'){ppOpen();return}if(g==='jump'&&!S.jump){tick();speak('Bear Jump is coming soon!');$('cjs').textContent='Keep earning stars!';return}if(S.who>1&&okd!==S.who){askGrown('Is it really '+NAMES[S.who]+'?','Play',()=>{okd=S.who;start(g)});return}const b=blocked();if(b){$('sbear').innerHTML=bear(me(),1);$('sp').textContent=b==='wk'?'Bear Island opens on Saturday and Sunday. See you then!':`${NAMES[S.who]}, you used all your play time today. Come back another day!`;show('sleep');return}
   cur=g;show('play');size();G={g,l:S.lv[S.who],n:0,miss:0,got:0,total:g==='pizza'?4:5,parts:[],msg:null,t:0};$('beebar').style.display=g==='bee'?'flex':'none';$('hant').style.display=g==='bee'?'flex':'none';$('piano').style.display='none';$('wq').style.display='none';$('pips').style.display=g==='bee'?'none':'';hst();
   $('shop').classList.toggle('on',g==='pizza');cv.style.display=g==='pizza'?'none':'block';
   $('say').style.display='grid';$('pad').style.display=g==='jump'?'flex':'none';face();({slice:sliceInit,run:runInit,pizza:order,snake:snakeInit,jump:jumpInit,bee:beeInit,paint:paintInit})[g]();pips();last=performance.now()}
@@ -593,12 +623,13 @@ function paintStep(dt){const{c,ox,oy,nx,ny,own,tr}=G;
     if(G.left<=0){G.over=true;G.left=0;const mine=paintCount(1),pct=Math.round(100*mine/(nx*ny)),best=Math.max(...G.al.map(a=>paintCount(a.id)));G.extra=`You painted ${pct}% of the island!${mine>=best?' That is the most of everyone!':''} `;win();const m=G;setTimeout(()=>{if(G===m)finish()},1200)}}
   paint3d(dt)}
 /* the camera sits behind and above the player's bear: things further away are drawn smaller and higher up */
-function proj(gx,gy,h){const dep=G.D+(G.camY-gy),s=G.F/Math.max(.3,dep);return{x:W/2+(gx-G.camX)*s,y:G.hz+G.Hc*s-(h||0)*s,s}}
+/* the island sits on a small round planet: the further a spot is from the player, the more it curves down out of sight */
+function proj(gx,gy,h){const dz=G.camY-gy,dx=gx-G.camX,dep=G.D+dz,s=G.F/Math.max(.3,dep),drop=G.K*(dz*dz+dx*dx);return{x:W/2+dx*s,y:G.hz+G.Hc*s-((h||0)-drop)*s,s}}
 const LAND=.32;
 function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me.x-me.px)*t0+.5,my=me.py+(me.y-me.py)*t0+.5;
-  G.D=14;const c0=Math.min(W,H)/11;G.F=c0*G.D;G.hz=H*.16;G.Hc=(H*.64-G.hz)/c0;G.camX+=(mx-G.camX)*Math.min(1,dt*5);G.camY+=(my-G.camY)*Math.min(1,dt*5);
-  const sk=cx.createLinearGradient(0,0,0,G.hz);sk.addColorStop(0,'#7cc6dc');sk.addColorStop(1,'#d9f0ea');cx.fillStyle=sk;cx.fillRect(0,0,W,G.hz+1);
-  const wa=cx.createLinearGradient(0,G.hz,0,H);wa.addColorStop(0,'#8fd3e8');wa.addColorStop(1,'#2f8fc0');cx.fillStyle=wa;cx.fillRect(0,G.hz,W,H-G.hz);
+  G.D=14;G.K=.014;const c0=Math.min(W,H)/11;G.F=c0*G.D;G.hz=H*.16;G.Hc=(H*.64-G.hz)/c0;G.camX+=(mx-G.camX)*Math.min(1,dt*5);G.camY+=(my-G.camY)*Math.min(1,dt*5);
+  const sk=cx.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#14214a');sk.addColorStop(1,'#3a4f9a');cx.fillStyle=sk;cx.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){const x=(i*173.3+G.camX*3)%W,y=(i*97.1)%H,r=(i%3)+1;cx.globalAlpha=.4+.4*Math.sin(G.t*2+i);circ(x,y,r,'#fff');cx.globalAlpha=1}
   const quad=(a,b,c,d,col)=>{cx.fillStyle=col;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.lineTo(d.x,d.y);cx.closePath();cx.fill()};
   const hOf=(x,y)=>x<0||y<0||x>=nx||y>=ny?-1:own[y*nx+x]?LAND:0;
   /* things standing on the island, drawn with the row they are in so nearer things cover further ones */
@@ -625,11 +656,12 @@ function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me
   at(mx,my,()=>{const h=hOf(me.x,me.y),g=proj(mx,my,h),p=proj(mx,my,h+.9);G.ms=p;ell(g.x,g.y,p.s*.55,p.s*.18,'#0004');drawFace(p.x,p.y,p.s*1.35)});
   ents.sort((a,b)=>a.gy-b.gy);
   /* the island, far rows first */
-  const r0=Math.max(0,Math.floor(G.camY-G.F/3+G.D)),r1=Math.min(ny-1,Math.floor(G.camY+G.D-1.4));let e=0;
+  const SEA=8,r0=Math.max(-SEA,Math.floor(G.camY-26)),r1=Math.min(ny-1+SEA,Math.floor(G.camY+G.D-1.4));let e=0;
   while(e<ents.length&&ents[e].r<r0)e++;
-  for(let y=r0;y<=r1;y++){const s=G.F/(G.D+G.camY-y),half=W/2/s+2,xa=Math.max(0,Math.floor(G.camX-half)),xb=Math.min(nx-1,Math.ceil(G.camX+half)),mid=Math.min(xb,Math.max(xa,Math.floor(G.camX)));
+  for(let y=r0;y<=r1;y++){const s=G.F/(G.D+G.camY-y),half=W/2/s+2,xa=Math.max(-SEA,Math.floor(G.camX-half)),xb=Math.min(nx-1+SEA,Math.ceil(G.camX+half)),mid=Math.min(xb,Math.max(xa,Math.floor(G.camX)));
     const order=[];for(let x=xa;x<mid;x++)order.push(x);for(let x=xb;x>=mid;x--)order.push(x);
-    for(const x of order){const i=y*nx+x,o=own[i],t=tr[i],h=o?LAND:0,C=o?COL[G.cols[o-1]]:null,top=o?C[(x+y)%2?0:1]:((x+y)%2?'#f4e3b5':'#efd9a2'),side=o?C[C.length-1]:'#c9a86a';
+    for(const x of order){if(x<0||y<0||x>=nx||y>=ny){/* the sea around the island */quad(proj(x,y,-.6),proj(x+1,y,-.6),proj(x+1,y+1,-.6),proj(x,y+1,-.6),(x+y)%2?'#3f9fc4':'#4aa8cc');continue}
+      const i=y*nx+x,o=own[i],t=tr[i],h=o?LAND:0,C=o?COL[G.cols[o-1]]:null,top=o?C[(x+y)%2?0:1]:((x+y)%2?'#f4e3b5':'#efd9a2'),side=o?C[C.length-1]:'#c9a86a';
       const a=proj(x,y,h),b=proj(x+1,y,h),c=proj(x+1,y+1,h),d=proj(x,y+1,h);
       /* sides that face the camera, where the next cell is lower */
       const hf=hOf(x,y+1);if(hf<h||y===ny-1){const lo=y===ny-1?-.9:hf;quad(d,c,proj(x+1,y+1,lo),proj(x,y+1,lo),y===ny-1&&!o?'#a9693c':side)}
@@ -668,6 +700,61 @@ function loop(t){requestAnimationFrame(loop);if(!G){last=t;if(T&&T.live)music();
   if((G.g==='bee'||G.g==='paint')&&blocked()){if(G.g==='bee')beeSave();hush();$('sbear').innerHTML=bear(me(),1);$('sp').textContent=`${NAMES[S.who]}, you used all your play time today. Come back another day!`;G=null;show('sleep');return}
   if(G.g==='slice')sliceStep(dt);else if(G.g==='run')runStep(dt);else if(G.g==='snake')snakeStep(dt);else if(G.g==='jump')jumpStep(dt);else if(G.g==='bee')beeStep(dt);else if(G.g==='paint')paintStep(dt)}
 requestAnimationFrame(loop);
+/* ---------- Piano Party: 1 to 4 players, each with their own keyboard. Read the note on the staff and play the song.
+   Songs are old folk and classical tunes, in the five-finger range C to C that beginner books use. ---------- */
+const PSONGS=[['Hot Cross Buns','210 210 0000 1111 210'],['Mary Had a Little Lamb','2101222 111 244 21012222 11210'],['Old MacDonald','0004554 22110 4 0004554 22110'],
+ ['Twinkle, Twinkle','0044554 3322110 4433221 4433221 0044554 3322110'],['Ode to Joy','2234432100122 11 2234432100121 00'],['Lightly Row','422 311 0123444 422 311 02440'],
+ ['London Bridge','4543234 123 234 4543234 1420'],['Jingle Bells','222 222 24012 3333 32222 2112 14'],['When the Saints','0234 0234 02342021 221002443 2342010'],['Frère Jacques','0120 0120 234 234 454320 454320']];
+const PCOL=['#e0457b','#2c5fb3','#2f8a4c','#e08a1f'];let PP=null,ppTimer=0;
+function ppOpen(){today();const d=new Date().getDay();if(S.wk&&d>0&&d<6){$('sbear').innerHTML=bear(me(),1);$('sp').textContent='Bear Island opens on Saturday and Sunday. See you then!';show('sleep');return}
+  const a=S.who<2?S.who:0,o=PP&&PP.keep;PP=o||{n:2,p:[a,1-a,2,3],help:[1,1,1,1],song:0};PP.keep=PP;PP.live=false;ppSetup();show('pparty');tick()}
+function ppSetup(){clearInterval(ppTimer);$('ppgrid').className='';$('ppover').classList.remove('on');const e=$('ppset');e.style.display='flex';
+  e.innerHTML=`<h2>Piano Party</h2><h3>How many players?</h3><div class="ppcount">${[1,2,3,4].map(n=>`<button data-n="${n}" class="${PP.n===n?'on':''}">${n}</button>`).join('')}</div>
+  <div class="ppslots">${PP.p.slice(0,PP.n).map((i,s)=>`<div class="ppslot" style="--c:${PCOL[s]}"><div class="who"><button data-s="${s}" data-c="-1" aria-label="Change player">\u25c0</button>${bear(S.look[i])}<button data-s="${s}" data-c="1" aria-label="Change player">\u25b6</button></div><h4>${NAMES[i]}</h4>${outOfTime(i)?'<small>No play time left today</small>':''}<button class="hb ${PP.help[s]?'':'off'}" data-h="${s}">${PP.help[s]?'\ud83d\udca1 Glowing keys':'\ud83c\udfbc Read the notes (2 stars)'}</button></div>`).join('')}</div>
+  <h3>Choose a song</h3><div class="ppsongs">${PSONGS.map((g,k)=>`<button data-g="${k}" class="${PP.song===k?'on':''}">${g[0]}</button>`).join('')}</div>
+  <button class="btn" id="ppgo" style="margin-top:6px">Start!</button>`}
+$('ppset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!PP)return;const d=b.dataset;
+  if(d.n){PP.n=+d.n;tick();ppSetup();return}
+  if(d.c){const s=+d.s,used=PP.p.slice(0,PP.n).filter((_,k)=>k!==s);let i=PP.p[s];do{i=(i+ +d.c+4)%4}while(used.includes(i));
+    const j=PP.p.indexOf(i);if(j>=PP.n||j<0){if(j>=0)PP.p[j]=PP.p[s]}PP.p[s]=i;tick();ppSetup();return}
+  if(d.h!==undefined){PP.help[+d.h]^=1;tick();ppSetup();return}
+  if(d.g!==undefined){PP.song=+d.g;tick();ppSetup();return}
+  if(b.id==='ppgo'){const no=PP.p.slice(0,PP.n).filter(outOfTime);if(no.length){speak(no.map(i=>NAMES[i]).join(' and ')+' has no play time left today.');return}ppStart()}});
+function ppStart(){const sg=PSONGS[PP.song],nn=sg[1].replace(/ /g,'').split('').map(Number);
+  PP.pl=PP.p.slice(0,PP.n).map((who,s)=>({who,s,i:0,rank:0,lock:0,miss:0,got:0}));PP.notes=nn;PP.rank=0;PP.live=false;
+  $('ppset').style.display='none';const g=$('ppgrid');g.className='on n'+PP.n;
+  g.innerHTML=PP.pl.map(P=>`<div class="pl" id="pl${P.s}" style="--c:${PCOL[P.s]}"><header>${bear(S.look[P.who])}<span>${NAMES[P.who]}</span><div class="bar"><i></i></div></header><svg class="stf" viewBox="0 0 250 92" preserveAspectRatio="xMidYMid meet"></svg><div class="msg"></div><div class="kb">${KEYS.map((k,i)=>`<button data-k="${i}">${k[0]}<small>${k[1]}</small></button>`).join('')}${[0,1,3,4,5].map(k=>`<i class="bk" style="left:calc(${(k+1)*12.5}% - 3.5%)"></i>`).join('')}</div></div>`).join('');
+  PP.pl.forEach(ppDraw);let n=3;const c=$('ppcount');c.style.display='grid';c.textContent=n;tone(523);speak(sg[0]);
+  const k=setInterval(()=>{n--;if(n>0){c.textContent=n;tone(523)}else{clearInterval(k);c.textContent='Play!';notes([523,784]);setTimeout(()=>c.style.display='none',600);PP.live=true;PP.pl.forEach(ppDraw);
+    clearInterval(ppTimer);let t=0;ppTimer=setInterval(()=>{if(!PP||!PP.live||document.hidden)return;t++;PP.pl.forEach(P=>{if(P.who<2&&!P.rank)S.used[P.who]++});if(t%5===0)save()},1000)}},800)}
+/* the treble staff: bottom line is E, each step up the scale is half a line gap. C has its own little ledger line below */
+const ppY=k=>60-(k-2)*5;
+function ppStaff(P){const N=PP.notes,h=PP.help[P.s],c=PCOL[P.s];let o='';for(let y=20;y<=60;y+=10)o+=`<path d="M6 ${y}H244" stroke="#33241a" stroke-width="1.6"/>`;
+  o+=`<path d="M24 82q-7 1-7-5t7-3L29 8q3-6 7-1 4 7-11 19-12 10-12 22 0 12 14 12 12 0 12-10t-11-10q-8 0-8 7" fill="none" stroke="#33241a" stroke-width="2.6" stroke-linecap="round"/>`;
+  for(let j=0;j<4;j++){const k=N[P.i+j];if(k===undefined)break;const x=78+j*48,y=ppY(k),cur=j===0,col=cur?c:'#33241a',op=cur?1:.45,r=cur?1.25:1;
+    if(k===0)o+=`<path d="M${x-14*r} 70H${x+14*r}" stroke="${col}" stroke-width="1.8" opacity="${op}"/>`;
+    o+=`<g opacity="${op}"><ellipse cx="${x}" cy="${y}" rx="${7.5*r}" ry="${5.4*r}" transform="rotate(-20 ${x} ${y})" fill="${col}"/>`+(k<6?`<path d="M${x+7*r} ${y-1}V${y-30}" stroke="${col}" stroke-width="2"/>`:`<path d="M${x-7*r} ${y+1}V${y+30}" stroke="${col}" stroke-width="2"/>`)+'</g>';
+    if(cur&&h)o+=`<text x="${x}" y="89" text-anchor="middle" font-size="15" font-weight="900" fill="${c}">${KEYS[k][0]} ${KEYS[k][1]}</text>`}
+  return o}
+function ppDraw(P){const e=$('pl'+P.s);if(!e)return;e.querySelector('.stf').innerHTML=ppStaff(P);e.querySelector('.bar i').style.width=100*P.i/PP.notes.length+'%';
+  const want=PP.notes[P.i];e.querySelectorAll('.kb button').forEach((b,i)=>b.classList.toggle('glow',PP.live&&PP.help[P.s]&&i===want));
+  if(!PP.live&&!P.rank)e.querySelector('.msg').textContent=PP.help[P.s]?'Play the glowing keys':'Read the coloured note';
+  let f=e.querySelector('.fin');if(P.rank&&!f){f=document.createElement('div');f.className='fin';e.append(f)}
+  if(f)f.innerHTML=`${bear(S.look[P.who])}<b>${PP.n>1?['','1st!','2nd!','3rd!','4th!'][P.rank]:'You did it!'}</b><span>${P.who<2?`${star(1)} ${P.got} star${P.got===1?'':'s'}`:'Lovely playing!'}</span>`}
+$('ppgrid').addEventListener('pointerdown',e=>{const b=e.target.closest('.kb button');if(!b||!PP)return;e.preventDefault();const pl=b.closest('.pl'),P=PP.pl[+pl.id.slice(2)],i=+b.dataset.k;
+  if(S.snd){try{audio();bell(KEYS[i][2],ac.currentTime+.01,.9,.16)}catch(_){}}
+  if(!PP.live||P.rank||Date.now()<P.lock)return;const m=pl.querySelector('.msg'),want=PP.notes[P.i];
+  if(i!==want){P.miss++;P.lock=Date.now()+300;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),300);m.textContent=`That was ${KEYS[i][0]} (${KEYS[i][1]}). Look at the note again!`;return}
+  b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150);P.i++;m.textContent=`${KEYS[i][0]} ${KEYS[i][1]}`;
+  if(P.i>=PP.notes.length){P.rank=++PP.rank;if(P.who<2){let n=PP.help[P.s]?1:2;if(PP.n>1&&P.rank===1)n++;P.got=n;for(let k=0;k<n;k++)earn(P.who);const r=b.getBoundingClientRect();fly(r.left+r.width/2,r.top,'pl'+P.s)}
+    notes([523,659,784,1047],.1,.14);if(PP.pl.every(q=>q.rank))setTimeout(ppEnd,900)}
+  ppDraw(P)});
+function ppEnd(){if(!PP)return;PP.live=false;clearInterval(ppTimer);save();win();const sg=PSONGS[PP.song][0],first=PP.pl.find(P=>P.rank===1);
+  $('ppot').textContent=PP.n>1?`${NAMES[first.who]} finished first!`:`You played ${sg}!`;
+  $('ppop').textContent=PP.pl.filter(P=>P.who<2).map(P=>`${NAMES[P.who]} got ${P.got} star${P.got===1?'':'s'}.`).join(' ')+` Everyone played ${sg}, ${PP.notes.length} notes. `+(PP.pl.some(P=>PP.help[P.s])?'Next time, try Read the notes for 2 stars!':'Great note reading!');
+  $('ppover').classList.add('on');speak($('ppot').textContent)}
+$('ppagain').onclick=()=>{tick();$('ppover').classList.remove('on');ppStart()};$('ppnew').onclick=()=>{tick();ppSetup()};
+$('pphome').onclick=$('ppquit').onclick=()=>{if(PP){PP.live=false;clearInterval(ppTimer)}$('ppcount').style.display='none';hush();save();home()};
 /* ---------- Tug of War: two players at once, each with their own sums. Every right answer pulls the rope and earns a star ---------- */
 const WIN=5,TC=['#cf3f4f','#2c7fa3','#7a4a9c'];let T=null,tTimer=0;
 function tugOpen(){today();const d=new Date().getDay();if(S.wk&&d>0&&d<6){$('sbear').innerHTML=bear(me(),1);$('sp').textContent='Bear Island opens on Saturday and Sunday. See you then!';show('sleep');return}
