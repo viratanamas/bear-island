@@ -257,7 +257,7 @@ const LV=['Numbers 1 to 10','Add and take away to 10','Add and take away to 20',
 let S={who:0,stars:[0,0,0,0],lv:[0,0,3,3],mins:20,wk:false,used:[0,0,0,0],day:'',snd:true,mus:true,week:'',race:[0,0,0,0],rounds:[0,0,0,0],cups:[0,0],prev:'',look:[],spent:[0,0,0,0],own:[[],[],[],[]],jump:true,pin:false,rd:[0,0,0,0],bee:[null,null,null,null],ant:[null,null,null,null],off:[],fresh:[],names:['Denzel','Jarren','',''],indo:false,tiny:[0,1,0,0]};
 const APP=window.ToffeeApp||null; /* present only inside the Android app: saving, voice, copying and staying in the app */
 try{Object.assign(S,JSON.parse((APP?APP.load():localStorage.getItem('toffeeisland-dj'))||'{}'))}catch(e){}
-const LOOK=[{pet:'toffee',fur:'sun',scarf:'sun',hat:'none'},{pet:'toffee',fur:'blue',scarf:'blue',hat:'cap'},{pet:'toffee',fur:'brown',scarf:'green',hat:'glasses'},{pet:'toffee',fur:'purple',scarf:'purple',hat:'bow'}];
+const LOOK=[{pet:'toffee',fur:'sun',scarf:'sun',hat:'none'},{pet:'toffee',fur:'blue',scarf:'blue',hat:'cap'},{pet:'toffee',fur:'brown',scarf:'brown',hat:'glasses'},{pet:'toffee',fur:'purple',scarf:'purple',hat:'bow'}];
 /* names stay on this device. An empty name hides that player at home; the place can still be used by a guest in the games for two or more */
 const cleanName=t=>String(t||'').replace(/[<>&"`]/g,'').trim().slice(0,12),here=i=>!!(S.names&&S.names[i]);
 function nameUp(){const g=['Player 1','Guest','Guest 2','Guest 3'];for(let i=0;i<4;i++)NAMES[i]=here(i)?S.names[i]:g[i];if(!here(S.who))S.who=0;$('lb0').textContent=NAMES[0]+"'s maths";$('lb1').textContent=NAMES[1]+"'s maths";for(const i of[0,1]){$('sr'+i).textContent='Give '+NAMES[i]+' a fresh turn today';$('sr'+i).style.display=$('lw'+i).style.display=here(i)?'':'none'}}
