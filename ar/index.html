@@ -532,15 +532,16 @@ function beeStep(dt){const st=G.st,h=hole(),f=food(),speed=Math.min(W,H)*(.16+.0
 
 /* ---------- Paint Island, in 3D: leave your colour, go round some land and come back home to colour it all in.
    Cross a computer painter's trail to catch it: it joins your parade and its land becomes yours. Drive through the right word for a star ---------- */
-const PAINT_T=90;
-function paintInit(){G.nx=34;G.ny=26;G.fol=[];G.hist=[];
+const PAINT_T=120,BOTS=8;
+function paintInit(){G.nx=56;G.ny=44;G.fol=[];G.hist=[];
   const N=G.nx*G.ny;G.own=new Int8Array(N);G.tr=new Int8Array(N);G.left=PAINT_T;G.bub=[];G.splash=[];
-  const mine=me().fur,others=Object.keys(COL).filter(k=>k!==mine&&k!=='brown'),cols=[mine,others[R(0,others.length-1)]];cols.push(Object.keys(COL).filter(k=>!cols.includes(k)&&k!=='brown')[0]);G.cols=cols;
-  const spots=[[Math.floor(G.nx*.3),Math.floor(G.ny*.5)],[Math.floor(G.nx*.78),Math.floor(G.ny*.25)],[Math.floor(G.nx*.78),Math.floor(G.ny*.78)]];
-  G.al=spots.map(([x,y],i)=>{for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny)G.own[Y*G.nx+X]=i+1}return{id:i+1,x,y,px:x,py:y,d:i?[-1,0]:[1,0],k:0,every:i?.24:.2,trail:[],home:[x,y],tg:null}});
+  const mine=me().fur,others=shuffle(Object.keys(COL).filter(k=>k!==mine&&k!=='brown')),cols=[mine];for(let i=0;i<BOTS;i++)cols.push(others[i%others.length]);G.cols=cols;
+  /* the player starts in the middle, the computer painters in a ring around */
+  const spots=[[G.nx>>1,G.ny>>1]];for(let i=0;i<BOTS;i++){const a=i*Math.PI*2/BOTS+.3;spots.push([Math.round(G.nx/2+Math.cos(a)*G.nx*.34),Math.round(G.ny/2+Math.sin(a)*G.ny*.34)])}
+  G.al=spots.map(([x,y],i)=>{for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny)G.own[Y*G.nx+X]=i+1}return{id:i+1,x,y,px:x,py:y,d:i?[-1,0]:[1,0],k:0,every:i?.18:.13,trail:[],home:[x,y],tg:null}});
   G.me=G.al[0];G.camX=G.me.x+.5;G.camY=G.me.y+.5;G.aim=null;paintQ();speak(G.l===0?'Paint the island! Then find the picture.':'Paint the island!')}
 function paintQ(){const q=wordQ(WL());G.q=q;ask(q.h,q.t,q.s);G.bub=[];const used=new Set();
-  for(const o of q.opt){let x,y,t=0;do{x=R(1,G.nx-2);y=R(1,G.ny-2);t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<5||[...used].some(u=>Math.abs(u[0]-x)+Math.abs(u[1]-y)<5)));used.add([x,y]);G.bub.push({x,y,o,c:TC[G.bub.length]})}}
+  for(const o of q.opt){let x,y,t=0;do{x=R(Math.max(1,G.me.x-10),Math.min(G.nx-2,G.me.x+10));y=R(Math.max(1,G.me.y-9),Math.min(G.ny-2,G.me.y+5));t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<5||[...used].some(u=>Math.abs(u[0]-x)+Math.abs(u[1]-y)<5)));used.add([x,y]);G.bub.push({x,y,o,c:TC[G.bub.length]})}}
 function paintNear(a){let b=null,bd=1e9;for(let i=0;i<G.own.length;i++)if(G.own[i]===a.id){const x=i%G.nx,y=(i-x)/G.nx,d=Math.abs(x-a.x)+Math.abs(y-a.y);if(d<bd){bd=d;b=[x,y]}}return b||[a.x,a.y]}
 /* nobody is ever left with no land: give them a small patch where they are */
 function paintRescue(){for(const a of G.al)if(!a.gone&&paintCount(a.id)===0){for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const X=a.x+p,Y=a.y+q;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny){G.own[Y*G.nx+X]=a.id;G.tr[Y*G.nx+X]=0}}a.trail=[];a.home=[a.x,a.y]}}
