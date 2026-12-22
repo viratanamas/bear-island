@@ -258,7 +258,14 @@ function race(){const[a,b]=S.race,all=S.race.reduce((x,y)=>x+y),top=Math.max(20,
 const blocked=()=>{today();const d=new Date().getDay();if(S.wk&&d>0&&d<6)return'wk';return S.used[S.who]>=S.mins*60?'time':''};
 /* ---------- sound ---------- */
 let ac,out;
-function audio(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!out){out=ac.createBiquadFilter();out.type='lowpass';out.frequency.value=2600;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function audio(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!out){out=ac.createBiquadFilter();out.type='lowpass';out.frequency.value=2600;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
+/* iPad and iPhone: play sound even when the side switch or Control Centre is on silent (Safari 17+), and wake the sound up
+   on a real tap (Safari only allows that inside touchend or click, not pointerdown), and again after coming back to the app */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let unlocked=false;function unlock(){try{const a=audio();const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0);
+  if(!unlocked&&window.speechSynthesis&&!APP){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}unlocked=a.state==='running'}catch(e){}}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,()=>{if(!unlocked||!ac||ac.state!=='running')unlock()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running'){unlocked=false;ac.resume().catch(()=>{})}});
 /* one soft xylophone note: a round tone plus a quiet, quickly fading overtone */
 function bell(f,at,len=.5,v=.16){[[1,v,len],[4,v*.18,len*.3]].forEach(([m,g0,l])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(g0,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+l);o.connect(g).connect(out);o.start(at);o.stop(at+l+.02)})}
 function notes(list,gap=.09,v){if(!S.snd)return;try{const t=audio().currentTime+.01;list.forEach((f,i)=>f&&bell(f,t+i*gap,.5,v))}catch(e){}}
