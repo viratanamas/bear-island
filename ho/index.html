@@ -565,7 +565,7 @@ function paintNear(a){let b=null,bd=1e9;for(let i=0;i<G.own.length;i++)if(G.own[
 /* nobody is ever left with no land: give them a small patch where they are */
 function paintRescue(){for(const a of G.al)if(!a.gone&&paintCount(a.id)===0){for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const X=a.x+p,Y=a.y+q;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny){G.own[Y*G.nx+X]=a.id;G.tr[Y*G.nx+X]=0}}a.trail=[];a.home=[a.x,a.y]}}
 function paintCatch(id){const a=G.al.find(b=>b.id===id);if(!a||a.gone)return;const{own,tr}=G;
-  for(let i=0;i<own.length;i++){if(tr[i]===id)tr[i]=0;if(own[i]===id)own[i]=1}a.trail=[];a.gone=true;a.back=5;G.fol.push({col:G.cols[id-1],kind:id%2});
+  for(let i=0;i<own.length;i++){if(tr[i]===id)tr[i]=0;if(own[i]===id)own[i]=1}a.trail=[];a.gone=true;a.back=5;G.fol.push({col:G.cols[id-1],kind:id%4?1:0});
   const p=proj(a.x+.5,a.y+.5,.5);burst(p.x,p.y,COL[G.cols[id-1]][0]);notes([523,659,784,1047,1319],.07,.14);say2('Got you! Follow me!','#2f7d5b');speak('Got you! Follow me!')}
 /* a caught painter comes back after a few seconds somewhere else, with a small patch of land */
 function paintBack(a){let x,y,t=0;do{x=R(3,G.nx-4);y=R(3,G.ny-4);t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<10||G.own[y*G.nx+x]===1));
@@ -596,7 +596,7 @@ function paintStep(dt){const{c,ox,oy,nx,ny,own,tr}=G;
 function proj(gx,gy,h){const dep=G.D+(G.camY-gy),s=G.F/Math.max(.3,dep);return{x:W/2+(gx-G.camX)*s,y:G.hz+G.Hc*s-(h||0)*s,s}}
 const LAND=.32;
 function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me.x-me.px)*t0+.5,my=me.py+(me.y-me.py)*t0+.5;
-  G.D=9;const c0=Math.min(W,H)/8.5;G.F=c0*G.D;G.hz=H*.1;G.Hc=(H*.68-G.hz)/c0;G.camX+=(mx-G.camX)*Math.min(1,dt*5);G.camY+=(my-G.camY)*Math.min(1,dt*5);
+  G.D=14;const c0=Math.min(W,H)/11;G.F=c0*G.D;G.hz=H*.16;G.Hc=(H*.64-G.hz)/c0;G.camX+=(mx-G.camX)*Math.min(1,dt*5);G.camY+=(my-G.camY)*Math.min(1,dt*5);
   const sk=cx.createLinearGradient(0,0,0,G.hz);sk.addColorStop(0,'#7cc6dc');sk.addColorStop(1,'#d9f0ea');cx.fillStyle=sk;cx.fillRect(0,0,W,G.hz+1);
   const wa=cx.createLinearGradient(0,G.hz,0,H);wa.addColorStop(0,'#8fd3e8');wa.addColorStop(1,'#2f8fc0');cx.fillStyle=wa;cx.fillRect(0,G.hz,W,H-G.hz);
   const quad=(a,b,c,d,col)=>{cx.fillStyle=col;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.lineTo(d.x,d.y);cx.closePath();cx.fill()};
@@ -608,7 +608,7 @@ function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me
   const ball=(gx,gy,col,size,eyes)=>{const h=hOf(Math.floor(gx),Math.floor(gy)),g=proj(gx,gy,h),p=proj(gx,gy,h+size*.9),r=p.s*size*.5,C=COL[col];
     ell(g.x,g.y,r*1.1,r*.35,'#0003');const gr=cx.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.1,p.x,p.y,r);gr.addColorStop(0,C[0]);gr.addColorStop(1,C[C.length-1]);circ(p.x,p.y,r,gr);
     if(eyes){circ(p.x-r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x+r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x-r*.3,p.y-r*.05,r*.11,'#33241a');circ(p.x+r*.34,p.y-r*.05,r*.11,'#33241a');ell(p.x,p.y+r*.35,r*.22,r*.12,'#33241a')}};
-  /* the computer painters are doughnuts (odd numbers) and squares (even numbers), with faces */
+  /* the computer painters are mostly doughnuts, with a square every fourth one, all with faces */
   const face2=(x,y,r)=>{circ(x-r*.32,y,r*.2,'#fff');circ(x+r*.32,y,r*.2,'#fff');circ(x-r*.3,y+r*.04,r*.1,'#33241a');circ(x+r*.34,y+r*.04,r*.1,'#33241a');cx.strokeStyle='#33241a';cx.lineWidth=Math.max(1.5,r*.07);cx.beginPath();cx.arc(x,y+r*.18,r*.18,.2,Math.PI-.2);cx.stroke()};
   const buddy=(gx,gy,col,size,kind)=>{const h=hOf(Math.floor(gx),Math.floor(gy)),g=proj(gx,gy,h),p=proj(gx,gy,h+size*.75),r=p.s*size*.5,C=COL[col],hop=Math.abs(Math.sin(G.t*8+gx))*r*.15;
     ell(g.x,g.y,r*1.05,r*.32,'#0003');const y=p.y-hop;
@@ -619,7 +619,7 @@ function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me
     else{const d=r*.35;cx.fillStyle=C[C.length-1];cx.beginPath();cx.moveTo(p.x+r,y-r);cx.lineTo(p.x+r+d,y-r-d);cx.lineTo(p.x+r+d,y+r-d);cx.lineTo(p.x+r,y+r);cx.fill();
       cx.fillStyle=C[0];cx.beginPath();cx.moveTo(p.x-r,y-r);cx.lineTo(p.x-r+d,y-r-d);cx.lineTo(p.x+r+d,y-r-d);cx.lineTo(p.x+r,y-r);cx.fill();cx.fillStyle='#ffffff55';cx.fill();
       cx.fillStyle=C[0];cx.fillRect(p.x-r,y-r,r*2,r*2);cx.fillStyle='#ffffff30';cx.fillRect(p.x-r,y-r,r*2,r*.35);face2(p.x,y-r*.1,r)}};
-  for(const a of G.al){if(a.gone||a===me)continue;const t=G.over?1:a.k,gx=a.px+(a.x-a.px)*t+.5,gy=a.py+(a.y-a.py)*t+.5;at(gx,gy,()=>buddy(gx,gy,G.cols[a.id-1],1.15,a.id%2))}
+  for(const a of G.al){if(a.gone||a===me)continue;const t=G.over?1:a.k,gx=a.px+(a.x-a.px)*t+.5,gy=a.py+(a.y-a.py)*t+.5;at(gx,gy,()=>buddy(gx,gy,G.cols[a.id-1],1.15,a.id%4?1:0))}
   /* the parade: painters Owen caught follow his path */
   G.fol.forEach((col,k)=>{const h=G.hist[G.hist.length-2-k*2];if(!h)return;const gx=h[0]+.5,gy=h[1]+.5;at(gx,gy,()=>buddy(gx,gy,col.col,.8,col.kind))});
   at(mx,my,()=>{const h=hOf(me.x,me.y),g=proj(mx,my,h),p=proj(mx,my,h+.9);G.ms=p;ell(g.x,g.y,p.s*.55,p.s*.18,'#0004');drawFace(p.x,p.y,p.s*1.35)});
