@@ -522,20 +522,26 @@ function beeStep(dt){const st=G.st,h=hive(),nf=Math.min(st.fl,FP.length),sp=Math
   G.acc2=(G.acc2||0)+dt;if(G.acc2>.25){G.acc2=0;beeAsk();beeBar()}G.sv=(G.sv||0)+dt;if(G.sv>5){G.sv=0;beeSave()}
   fx(dt)}
 
-/* ---------- Paint Island: leave your colour, go round some land and come back home to colour it all in.
-   Drive through the right word for a star and a big splash of colour. Nobody can lose: crossing paths just keeps playing ---------- */
+/* ---------- Paint Island, in 3D: leave your colour, go round some land and come back home to colour it all in.
+   Cross a computer painter's trail to catch it: it joins your parade and its land becomes yours. Drive through the right word for a star ---------- */
 const PAINT_T=90;
-function paintInit(){const c=Math.max(20,Math.min(36,Math.min(W/28,(H-110)/16)));G.c=c;G.nx=Math.floor((W-16)/c);G.ny=Math.floor((H-118)/c);G.ox=(W-G.nx*c)/2;G.oy=110+(H-116-G.ny*c)/2;
+function paintInit(){G.nx=34;G.ny=26;G.fol=[];G.hist=[];
   const N=G.nx*G.ny;G.own=new Int8Array(N);G.tr=new Int8Array(N);G.left=PAINT_T;G.bub=[];G.splash=[];
   const mine=me().fur,others=Object.keys(COL).filter(k=>k!==mine&&k!=='brown'),cols=[mine,others[R(0,others.length-1)]];cols.push(Object.keys(COL).filter(k=>!cols.includes(k)&&k!=='brown')[0]);G.cols=cols;
   const spots=[[Math.floor(G.nx*.3),Math.floor(G.ny*.5)],[Math.floor(G.nx*.78),Math.floor(G.ny*.25)],[Math.floor(G.nx*.78),Math.floor(G.ny*.78)]];
   G.al=spots.map(([x,y],i)=>{for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny)G.own[Y*G.nx+X]=i+1}return{id:i+1,x,y,px:x,py:y,d:i?[-1,0]:[1,0],k:0,every:i?.24:.2,trail:[],home:[x,y],tg:null}});
-  G.me=G.al[0];G.aim=null;paintQ();speak(G.l===0?'Paint the island! Then find the picture.':'Paint the island!')}
+  G.me=G.al[0];G.camX=G.me.x+.5;G.camY=G.me.y+.5;G.aim=null;paintQ();speak(G.l===0?'Paint the island! Then find the picture.':'Paint the island!')}
 function paintQ(){const q=wordQ(WL());G.q=q;ask(q.h,q.t,q.s);G.bub=[];const used=new Set();
   for(const o of q.opt){let x,y,t=0;do{x=R(1,G.nx-2);y=R(1,G.ny-2);t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<5||[...used].some(u=>Math.abs(u[0]-x)+Math.abs(u[1]-y)<5)));used.add([x,y]);G.bub.push({x,y,o,c:TC[G.bub.length]})}}
 function paintNear(a){let b=null,bd=1e9;for(let i=0;i<G.own.length;i++)if(G.own[i]===a.id){const x=i%G.nx,y=(i-x)/G.nx,d=Math.abs(x-a.x)+Math.abs(y-a.y);if(d<bd){bd=d;b=[x,y]}}return b||[a.x,a.y]}
 /* nobody is ever left with no land: give them a small patch where they are */
-function paintRescue(){for(const a of G.al)if(paintCount(a.id)===0){for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const X=a.x+p,Y=a.y+q;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny){G.own[Y*G.nx+X]=a.id;G.tr[Y*G.nx+X]=0}}a.trail=[];a.home=[a.x,a.y]}}
+function paintRescue(){for(const a of G.al)if(!a.gone&&paintCount(a.id)===0){for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const X=a.x+p,Y=a.y+q;if(X>=0&&Y>=0&&X<G.nx&&Y<G.ny){G.own[Y*G.nx+X]=a.id;G.tr[Y*G.nx+X]=0}}a.trail=[];a.home=[a.x,a.y]}}
+function paintCatch(id){const a=G.al.find(b=>b.id===id);if(!a||a.gone)return;const{own,tr}=G;
+  for(let i=0;i<own.length;i++){if(tr[i]===id)tr[i]=0;if(own[i]===id)own[i]=1}a.trail=[];a.gone=true;a.back=5;G.fol.push(G.cols[id-1]);
+  const p=proj(a.x+.5,a.y+.5,.5);burst(p.x,p.y,COL[G.cols[id-1]][0]);notes([523,659,784,1047,1319],.07,.14);say2('Got you! Follow me!','#2f7d5b');speak('Got you! Follow me!')}
+/* a caught painter comes back after a few seconds somewhere else, with a small patch of land */
+function paintBack(a){let x,y,t=0;do{x=R(3,G.nx-4);y=R(3,G.ny-4);t++}while(t<200&&(Math.abs(x-G.me.x)+Math.abs(y-G.me.y)<10||G.own[y*G.nx+x]===1));
+  for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++){const i=(y+q)*G.nx+x+p;G.own[i]=a.id;G.tr[i]=0}Object.assign(a,{x,y,px:x,py:y,trail:[],home:[x,y],tg:null,gone:false})}
 function paintCount(id){let n=0;for(const v of G.own)if(v===id)n++;return n}
 function paintFill(a){const{nx,ny,own,tr}=G,id=a.id;for(const i of a.trail){own[i]=id;if(tr[i]===id)tr[i]=0}a.trail=[];
   /* everything that can't reach the edge without crossing this colour is now surrounded: colour it */
@@ -543,26 +549,58 @@ function paintFill(a){const{nx,ny,own,tr}=G,id=a.id;for(const i of a.trail){own[
   while(st.length){const i=st.pop();if(seen[i]||own[i]===id)continue;seen[i]=1;const x=i%nx,y=(i-x)/nx;if(x>0)st.push(i-1);if(x<nx-1)st.push(i+1);if(y>0)st.push(i-nx);if(y<ny-1)st.push(i+nx)}
   let n=0;for(let i=0;i<nx*ny;i++)if(!seen[i]&&own[i]!==id){own[i]=id;if(tr[i])tr[i]=0;n++}paintRescue();return n}
 function paintMove(a){const{nx,ny}=G;
-  if(a===G.me){if(G.aim){const cxp=G.ox+(a.x+.5)*G.c,cyp=G.oy+(a.y+.5)*G.c,dx=G.aim.x-cxp,dy=G.aim.y-cyp;if(Math.max(Math.abs(dx),Math.abs(dy))>G.c*.6)a.d=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]}}
+  if(a===G.me){if(G.aim&&G.ms){const dx=G.aim.x-G.ms.x,dy=G.aim.y-G.ms.y;if(Math.max(Math.abs(dx),Math.abs(dy))>G.ms.s*.5)a.d=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]}}
   else{/* a friendly painter: wander out a little way, then go home */
     const inHome=G.own[a.y*nx+a.x]===a.id;if(!a.tg||(a.x===a.tg[0]&&a.y===a.tg[1])){if(inHome||!a.trail.length)a.tg=[Math.max(0,Math.min(nx-1,a.x+R(-6,6))),Math.max(0,Math.min(ny-1,a.y+R(-5,5)))];else a.tg=[a.home[0],a.home[1]]}
-    if(a.trail.length>14||(!inHome&&a.tg[0]===a.home[0]&&a.tg[1]===a.home[1])){const h=paintNear(a);a.home=h;a.tg=[h[0],h[1]]}const dx=a.tg[0]-a.x,dy=a.tg[1]-a.y;a.d=dx&&(!dy||R(0,1))?[Math.sign(dx),0]:[0,Math.sign(dy)||1]}
-  const x=a.x+a.d[0],y=a.y+a.d[1];a.px=a.x;a.py=a.y;if(x<0||y<0||x>=nx||y>=ny){if(a!==G.me)a.tg=null;return}a.x=x;a.y=y;const i=y*nx+x;
+    if(a.trail.length>18||(!inHome&&a.tg[0]===a.home[0]&&a.tg[1]===a.home[1])){const h=paintNear(a);a.home=h;a.tg=[h[0],h[1]]}const dx=a.tg[0]-a.x,dy=a.tg[1]-a.y;a.d=dx&&(!dy||R(0,1))?[Math.sign(dx),0]:[0,Math.sign(dy)||1]}
+  const x=a.x+a.d[0],y=a.y+a.d[1];a.px=a.x;a.py=a.y;if(x<0||y<0||x>=nx||y>=ny){if(a!==G.me)a.tg=null;return}a.x=x;a.y=y;const i=y*nx+x;if(a===G.me){G.hist.push([x,y]);if(G.hist.length>80)G.hist.shift();if(G.tr[i]>1&&!G.over)paintCatch(G.tr[i])}
   if(G.own[i]===a.id){if(a.trail.length){const n=paintFill(a);if(a===G.me){notes([523,659,784,1047],.06,.12);if(n+1>8)say2('Wow! Look at all that!','#2f7d5b')}}}
-  else if(G.tr[i]!==a.id){G.tr[i]=a.id;a.trail.push(i)}
-  if(a===G.me&&!G.over)for(const b of G.bub)if(!b.hit&&Math.abs(b.x-x)<=1&&Math.abs(b.y-y)<=1){b.hit=1;const px=G.ox+(b.x+.5)*G.c,py=G.oy+(b.y+.5)*G.c;
+  else if(G.tr[i]!==a.id){if(!G.tr[i]||a===G.me)G.tr[i]=a.id;a.trail.push(i)}
+  if(a===G.me&&!G.over)for(const b of G.bub)if(!b.hit&&Math.abs(b.x-x)<=1&&Math.abs(b.y-y)<=1){b.hit=1;const pp=proj(b.x+.5,b.y+.5,1.2),px=pp.x,py=pp.y;
     if(b.o===G.q.ans){good();got(px,py);burst(px,py,COL[G.cols[0]][0]);for(let p=-2;p<=2;p++)for(let q=-2;q<=2;q++){const X=b.x+p,Y=b.y+q;if(X>=0&&Y>=0&&X<nx&&Y<ny&&p*p+q*q<=5){G.own[Y*nx+X]=1;G.tr[Y*nx+X]=0}}
       say2('Splash!','#2f7d5b');G.n++;pips();G.bub=[];if(G.n<G.total)setTimeout(()=>{if(G&&G.g==='paint'&&!G.over)paintQ()},700);else{$('qh').textContent='All the words are done!';$('qt').textContent='Keep painting!'}}
     else{G.miss++;bad();say2(`That is ${G.q.pic?WORDS.find(w=>w[0]===b.o)[1]:b.o}`,'#cf3f4f')}break}}
 function paintStep(dt){const{c,ox,oy,nx,ny,own,tr}=G;
-  if(!G.over){for(const a of G.al){a.k+=dt/a.every;while(a.k>=1){a.k--;paintMove(a)}}G.left-=dt;
+  if(!G.over){for(const a of G.al){if(a.gone){if((a.back-=dt)<=0)paintBack(a);continue}a.k+=dt/a.every;while(a.k>=1){a.k--;paintMove(a);if(a.gone)break}}G.left-=dt;
     if(G.left<=0){G.over=true;G.left=0;const mine=paintCount(1),pct=Math.round(100*mine/(nx*ny)),best=Math.max(...G.al.map(a=>paintCount(a.id)));G.extra=`You painted ${pct}% of the island!${mine>=best?' That is the most of everyone!':''} `;win();const m=G;setTimeout(()=>{if(G===m)finish()},1200)}}
-  cx.fillStyle='#3f9fc4';cx.fillRect(0,0,W,H);cx.fillStyle='#ffffff40';for(let x=-(G.t*20)%40;x<W;x+=40)cx.fillRect(x,H-30,18,4);
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=y*nx+x,o=own[i],t=tr[i];cx.fillStyle=o?COL[G.cols[o-1]][(x+y)%2?0:1]:((x+y)%2?'#f4e3b5':'#efd9a2');cx.fillRect(ox+x*c,oy+y*c,c+.6,c+.6);
-    if(t&&t!==o){cx.fillStyle=COL[G.cols[t-1]][0]+'aa';cx.fillRect(ox+x*c+c*.18,oy+y*c+c*.18,c*.64,c*.64)}}
-  for(const b of G.bub)if(!b.hit){const x=ox+(b.x+.5)*c,y=oy+(b.y+.5)*c+Math.sin(G.t*3+b.x)*3,r=c*1.25;circ(x,y,r+4,'#fff');circ(x,y,r,b.c);if(G.q.pic)emo(b.o,x,y+2,r*1.15);else{const z=Math.min(r*.75,r*4.2/Math.max(3,b.o.length));txt(b.o,x,y+2,z,'#fff',null)}}
-  for(const a of G.al){const t=G.over?1:a.k,x=ox+(a.px+(a.x-a.px)*t+.5)*c,y=oy+(a.py+(a.y-a.py)*t+.5)*c;if(a===G.me)drawFace(x,y,c*1.9);else{const C=COL[G.cols[a.id-1]];circ(x,y,c*.75,C[1]);circ(x-c*.25,y-c*.15,c*.16,'#fff');circ(x+c*.25,y-c*.15,c*.16,'#fff');circ(x-c*.25,y-c*.15,c*.08,'#33241a');circ(x+c*.25,y-c*.15,c*.08,'#33241a')}}
-  const pct=Math.round(100*paintCount(1)/(nx*ny));txt(`${Math.ceil(G.left)}s`,W-56,oy+26,26,'#fff');txt(`${pct}%`,56,oy+26,26,'#fff',COL[G.cols[0]][1]);fx(dt)}
+  paint3d(dt)}
+/* the camera sits behind and above the player's bear: things further away are drawn smaller and higher up */
+function proj(gx,gy,h){const dep=G.D+(G.camY-gy),s=G.F/Math.max(.3,dep);return{x:W/2+(gx-G.camX)*s,y:G.hz+G.Hc*s-(h||0)*s,s}}
+const LAND=.32;
+function paint3d(dt){const{nx,ny,own,tr}=G,me=G.me,t0=G.over?1:me.k,mx=me.px+(me.x-me.px)*t0+.5,my=me.py+(me.y-me.py)*t0+.5;
+  G.D=9;const c0=Math.min(W,H)/8.5;G.F=c0*G.D;G.hz=H*.1;G.Hc=(H*.68-G.hz)/c0;G.camX+=(mx-G.camX)*Math.min(1,dt*5);G.camY+=(my-G.camY)*Math.min(1,dt*5);
+  const sk=cx.createLinearGradient(0,0,0,G.hz);sk.addColorStop(0,'#7cc6dc');sk.addColorStop(1,'#d9f0ea');cx.fillStyle=sk;cx.fillRect(0,0,W,G.hz+1);
+  const wa=cx.createLinearGradient(0,G.hz,0,H);wa.addColorStop(0,'#8fd3e8');wa.addColorStop(1,'#2f8fc0');cx.fillStyle=wa;cx.fillRect(0,G.hz,W,H-G.hz);
+  const quad=(a,b,c,d,col)=>{cx.fillStyle=col;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.lineTo(d.x,d.y);cx.closePath();cx.fill()};
+  const hOf=(x,y)=>x<0||y<0||x>=nx||y>=ny?-1:own[y*nx+x]?LAND:0;
+  /* things standing on the island, drawn with the row they are in so nearer things cover further ones */
+  const ents=[];const at=(gx,gy,f)=>ents.push({r:Math.floor(gy),gx,gy,f});
+  for(const b of G.bub)if(!b.hit)at(b.x+.5,b.y+.5,()=>{const bob=Math.sin(G.t*3+b.x)*.12,g=proj(b.x+.5,b.y+.5,hOf(b.x,b.y)),p=proj(b.x+.5,b.y+.5,1.3+bob),r=p.s*.95;
+    ell(g.x,g.y,r*.9,r*.3,'#0003');circ(p.x,p.y,r+3,'#fff');circ(p.x,p.y,r,b.c);ell(p.x-r*.35,p.y-r*.4,r*.3,r*.18,'#ffffff66');if(G.q.pic)emo(b.o,p.x,p.y+2,r*1.1);else{const z=Math.min(r*.7,r*4/Math.max(3,b.o.length));txt(b.o,p.x,p.y+2,z,'#fff',null)}});
+  const ball=(gx,gy,col,size,eyes)=>{const h=hOf(Math.floor(gx),Math.floor(gy)),g=proj(gx,gy,h),p=proj(gx,gy,h+size*.9),r=p.s*size*.5,C=COL[col];
+    ell(g.x,g.y,r*1.1,r*.35,'#0003');const gr=cx.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.1,p.x,p.y,r);gr.addColorStop(0,C[0]);gr.addColorStop(1,C[C.length-1]);circ(p.x,p.y,r,gr);
+    if(eyes){circ(p.x-r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x+r*.32,p.y-r*.1,r*.22,'#fff');circ(p.x-r*.3,p.y-r*.05,r*.11,'#33241a');circ(p.x+r*.34,p.y-r*.05,r*.11,'#33241a');ell(p.x,p.y+r*.35,r*.22,r*.12,'#33241a')}};
+  for(const a of G.al){if(a.gone||a===me)continue;const t=G.over?1:a.k,gx=a.px+(a.x-a.px)*t+.5,gy=a.py+(a.y-a.py)*t+.5;at(gx,gy,()=>ball(gx,gy,G.cols[a.id-1],1.1,true))}
+  /* the parade: painters Owen caught follow his path */
+  G.fol.forEach((col,k)=>{const h=G.hist[G.hist.length-2-k*2];if(!h)return;const gx=h[0]+.5,gy=h[1]+.5;at(gx,gy,()=>ball(gx,gy,col,.75,true))});
+  at(mx,my,()=>{const h=hOf(me.x,me.y),g=proj(mx,my,h),p=proj(mx,my,h+.9);G.ms=p;ell(g.x,g.y,p.s*.55,p.s*.18,'#0004');drawFace(p.x,p.y,p.s*1.35)});
+  ents.sort((a,b)=>a.gy-b.gy);
+  /* the island, far rows first */
+  const r0=Math.max(0,Math.floor(G.camY-G.F/3+G.D)),r1=Math.min(ny-1,Math.floor(G.camY+G.D-1.4));let e=0;
+  while(e<ents.length&&ents[e].r<r0)e++;
+  for(let y=r0;y<=r1;y++){const s=G.F/(G.D+G.camY-y),half=W/2/s+2,xa=Math.max(0,Math.floor(G.camX-half)),xb=Math.min(nx-1,Math.ceil(G.camX+half)),mid=Math.min(xb,Math.max(xa,Math.floor(G.camX)));
+    const order=[];for(let x=xa;x<mid;x++)order.push(x);for(let x=xb;x>=mid;x--)order.push(x);
+    for(const x of order){const i=y*nx+x,o=own[i],t=tr[i],h=o?LAND:0,C=o?COL[G.cols[o-1]]:null,top=o?C[(x+y)%2?0:1]:((x+y)%2?'#f4e3b5':'#efd9a2'),side=o?C[C.length-1]:'#c9a86a';
+      const a=proj(x,y,h),b=proj(x+1,y,h),c=proj(x+1,y+1,h),d=proj(x,y+1,h);
+      /* sides that face the camera, where the next cell is lower */
+      const hf=hOf(x,y+1);if(hf<h||y===ny-1){const lo=y===ny-1?-.9:hf;quad(d,c,proj(x+1,y+1,lo),proj(x,y+1,lo),y===ny-1&&!o?'#a9693c':side)}
+      if(x+1<=G.camX){const hr=hOf(x+1,y);if(hr<h||x===nx-1){const lo=x===nx-1?-.9:hr;quad(b,c,proj(x+1,y+1,lo),proj(x+1,y,lo),x===nx-1&&!o?'#8d5430':side)}}
+      if(x>=G.camX){const hl=hOf(x-1,y);if(hl<h||x===0){const lo=x===0?-.9:hl;quad(a,d,proj(x,y+1,lo),proj(x,y,lo),x===0&&!o?'#8d5430':side)}}
+      quad(a,b,c,d,top);
+      if(t&&t!==o){const k=.2,T=COL[G.cols[t-1]];quad(proj(x+k,y+k,h+.03),proj(x+1-k,y+k,h+.03),proj(x+1-k,y+1-k,h+.03),proj(x+k,y+1-k,h+.03),T[0])}}
+    while(e<ents.length&&ents[e].r<=y){ents[e].f();e++}}
+  while(e<ents.length){ents[e].f();e++}
+  const pct=Math.round(100*paintCount(1)/(nx*ny));txt(`${Math.ceil(G.left)}s`,W-60,140,28,'#fff');txt(`${pct}%`,60,140,28,'#fff',COL[G.cols[0]][1]);if(G.fol.length)txt('Parade '+G.fol.length,W/2,H-30,24,'#fff',COL[G.cols[0]][1]);fx(dt)}
 /* ---------- Pizza Shop ---------- */
 const SLOT=Array.from({length:26},(_,i)=>{const r=15.200*Math.sqrt(i+.5),a=i*2.39996;return[r*Math.cos(a),r*Math.sin(a)]});
 function order(){const l=G.l,ks=shuffle(Object.keys(TOP)),it=[];
